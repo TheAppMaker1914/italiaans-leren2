@@ -1,4 +1,192 @@
 
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Italiano – Italiaans leren</title>
+
+<style>
+:root {
+  --green: #168653;
+  --light: #eaf6ef;
+  --dark: #19372a;
+  --background: #f4f7f5;
+  --white: #ffffff;
+  --grey: #68756d;
+  --red: #c94c4c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--background);
+  color: var(--dark);
+}
+
+header {
+  background: var(--green);
+  color: white;
+  padding: 24px 16px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 30px;
+}
+
+header p {
+  margin-bottom: 0;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  box-shadow: 0 2px 8px #00000012;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 15px;
+  cursor: pointer;
+  background: var(--green);
+  color: white;
+  font-weight: bold;
+}
+
+button:disabled {
+  background: #aeb9b1;
+  cursor: not-allowed;
+}
+
+button.secondary {
+  background: #e3eee7;
+  color: var(--dark);
+}
+
+button.correct {
+  background: var(--green);
+}
+
+button.wrong {
+  background: var(--red);
+}
+
+.container {
+  max-width: 850px;
+  margin: 20px auto;
+  padding: 0 15px;
+}
+
+.card {
+  background: white;
+  padding: 24px;
+  margin-bottom: 18px;
+  border-radius: 16px;
+  box-shadow: 0 3px 12px #00000009;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+.progress-track {
+  height: 12px;
+  background: #e3eae5;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--green);
+  width: 0%;
+  transition: width .3s;
+}
+
+.lesson-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px;
+  border-bottom: 1px solid #edf0ed;
+}
+
+.lesson-item:last-child {
+  border-bottom: 0;
+}
+
+.lesson-item h3 {
+  margin: 0 0 5px;
+  font-size: 16px;
+}
+
+.lesson-item p {
+  margin: 0;
+  color: var(--grey);
+  font-size: 13px;
+}
+
+.lesson-item.locked {
+  opacity: .5;
+}
+
+.word {
+  padding: 12px;
+  margin: 8px 0;
+  background: var(--light);
+  border-radius: 10px;
+}
+
+.italian {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.ipa {
+  color: var(--green);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.translation {
+  color: var(--grey);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+/* Quiz en antwoordmogelijkheden */
+
+#quizCard {
+  padding: 26px;
+}
+
+#question {
+  margin-top: 26px;
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+#answers {
+  margin-top: 14px;
+  margin-bottom: 26px;
+}
+
 .answer {
   display: block;
   width: 100%;
@@ -42,22 +230,2402 @@
   color: #a52e2e;
 }
 
-/* Meer ruimte rondom de quiz */
-#quizCard {
-  padding: 24px;
+/* Vertaalopdrachten */
+
+.writing-task {
+  padding: 18px;
+  margin: 18px 0;
+  background: #f5f8f6;
+  border: 1px solid #e3eae5;
+  border-radius: 12px;
 }
 
-#question {
-  margin-top: 24px;
-  margin-bottom: 22px;
+.writing-task h4 {
+  margin-top: 0;
+}
+
+.writing-task p {
   line-height: 1.5;
 }
 
-#answers {
-  margin-top: 12px;
-  margin-bottom: 22px;
+.writing-task textarea {
+  margin: 8px 0 12px;
+  min-height: 65px;
 }
 
-#quizCard .actions {
+.writing-task button {
+  margin-bottom: 10px;
+}
+
+.example-answer {
+  padding: 12px;
+  background: var(--light);
+  border-radius: 10px;
+  margin-top: 8px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 85px;
+  padding: 12px;
+  border: 1px solid #ccd6ce;
+  border-radius: 10px;
+  font: inherit;
+  resize: vertical;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.small {
+  color: var(--grey);
+  font-size: 13px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
   margin-top: 24px;
 }
+
+@media(max-width: 500px) {
+  nav {
+    gap: 5px;
+  }
+
+  nav button {
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .lesson-item {
+    align-items: flex-start;
+  }
+
+  .card {
+    padding: 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🇮🇹 Italiano</h1>
+  <p>Leer stap voor stap Italiaans</p>
+</header>
+
+<nav>
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('course')">Lessen</button>
+  <button onclick="showPage('progress')">Voortgang</button>
+</nav>
+
+<main class="container">
+
+  <section id="home">
+    <div class="card">
+      <h2>Benvenuto!</h2>
+      <p>Welkom bij jouw persoonlijke cursus Italiaans.</p>
+      <p>Leer woorden, grammatica en zinnen en oefen met vragen en vertaalopdrachten.</p>
+      <div id="homeProgress"></div>
+      <button onclick="showPage('course')">Verder leren</button>
+    </div>
+  </section>
+
+  <section id="course" class="hidden">
+    <div class="card">
+      <h2>Jouw lessen</h2>
+      <p class="small">Volg de lessen op volgorde om nieuwe lessen vrij te spelen.</p>
+      <div id="lessonList"></div>
+    </div>
+  </section>
+
+  <section id="progress" class="hidden">
+    <div class="card">
+      <h2>Mijn voortgang</h2>
+      <div id="progressDetail"></div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+      <p id="progressText"></p>
+      <div id="doneList"></div>
+    </div>
+  </section>
+
+  <section id="lessonPage" class="hidden">
+
+    <div class="card">
+      <button class="secondary" onclick="backToCourse()">← Terug naar lessen</button>
+      <p class="small" id="lessonNumber"></p>
+      <h2 id="lessonTitle"></h2>
+      <div id="lessonContent"></div>
+    </div>
+
+    <div class="card" id="quizCard">
+      <h2>Oefenvragen</h2>
+      <p id="quizProgress"></p>
+      <div class="progress-track">
+        <div class="progress-fill" id="quizBar"></div>
+      </div>
+      <h3 id="question"></h3>
+      <div id="answers"></div>
+      <div id="feedback" class="feedback"></div>
+      <div class="actions">
+        <button id="nextQuestion" onclick="nextQuestion()" disabled>
+          Volgende vraag
+        </button>
+      </div>
+    </div>
+
+    <div class="card hidden" id="writingCard">
+      <h2>Vertaalopdrachten</h2>
+    </div>
+
+    <div class="card hidden" id="lessonComplete">
+      <h2>Les afgerond! 🎉</h2>
+      <p id="completeText"></p>
+      <div class="actions">
+        <button id="nextLessonButton" onclick="goToNextLesson()">
+          Volgende les
+        </button>
+        <button class="secondary" onclick="backToCourse()">
+          Naar lessenoverzicht
+        </button>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<script>
+
+const lessons = [
+
+{
+title: "Tellen van 1 tot 1000",
+topic: "Getallen en uitspraak",
+content: `
+<h3>De getallen 1 tot en met 10</h3>
+
+<div class="word"><div class="italian">uno</div><div class="ipa">oe-no</div><div class="translation">1 – één</div></div>
+<div class="word"><div class="italian">due</div><div class="ipa">doe-ee</div><div class="translation">2 – twee</div></div>
+<div class="word"><div class="italian">tre</div><div class="ipa">tree</div><div class="translation">3 – drie</div></div>
+<div class="word"><div class="italian">quattro</div><div class="ipa">kwat-tro</div><div class="translation">4 – vier</div></div>
+<div class="word"><div class="italian">cinque</div><div class="ipa">tsjien-kwe</div><div class="translation">5 – vijf</div></div>
+<div class="word"><div class="italian">sei</div><div class="ipa">sèj</div><div class="translation">6 – zes</div></div>
+<div class="word"><div class="italian">sette</div><div class="ipa">set-te</div><div class="translation">7 – zeven</div></div>
+<div class="word"><div class="italian">otto</div><div class="ipa">ot-to</div><div class="translation">8 – acht</div></div>
+<div class="word"><div class="italian">nove</div><div class="ipa">no-ve</div><div class="translation">9 – negen</div></div>
+<div class="word"><div class="italian">dieci</div><div class="ipa">djè-tsjie</div><div class="translation">10 – tien</div></div>
+
+<h3>Van 11 tot en met 20</h3>
+<p>Elf tot en met zestien hebben eigen namen. Daarna herken je steeds meer vaste patronen.</p>
+
+<div class="word">undici – oen-die-tsjie – 11</div>
+<div class="word">dodici – do-die-tsjie – 12</div>
+<div class="word">tredici – tree-die-tsjie – 13</div>
+<div class="word">quattordici – kwat-tor-die-tsjie – 14</div>
+<div class="word">quindici – kwien-die-tsjie – 15</div>
+<div class="word">sedici – sè-die-tsjie – 16</div>
+<div class="word">diciassette – die-tsjas-set-te – 17</div>
+<div class="word">diciotto – die-tsjot-to – 18</div>
+<div class="word">diciannove – die-tsjan-no-ve – 19</div>
+<div class="word">venti – ven-tie – 20</div>
+
+<h3>De tientallen</h3>
+<div class="word">trenta – tren-ta – 30</div>
+<div class="word">quaranta – kwa-ran-ta – 40</div>
+<div class="word">cinquanta – tsjien-kwan-ta – 50</div>
+<div class="word">sessanta – ses-san-ta – 60</div>
+<div class="word">settanta – set-tan-ta – 70</div>
+<div class="word">ottanta – ot-tan-ta – 80</div>
+<div class="word">novanta – no-van-ta – 90</div>
+
+<h3>Getallen combineren</h3>
+<p>Je plakt de tientallen en eenheden aan elkaar. Bij uno en otto valt de laatste klinker van het tiental weg.</p>
+<ul>
+<li>21 = ventuno</li>
+<li>28 = ventotto</li>
+<li>35 = trentacinque</li>
+<li>47 = quarantasette</li>
+<li>68 = sessantotto</li>
+<li>99 = novantanove</li>
+</ul>
+
+<h3>Honderdtallen en duizend</h3>
+<div class="word">cento – tsjen-to – 100</div>
+<div class="word">duecento – doe-ee-tsjen-to – 200</div>
+<div class="word">trecento – tree-tsjen-to – 300</div>
+<div class="word">quattrocento – kwat-tro-tsjen-to – 400</div>
+<div class="word">cinquecento – tsjien-kwe-tsjen-to – 500</div>
+<div class="word">seicento – sèj-tsjen-to – 600</div>
+<div class="word">settecento – set-te-tsjen-to – 700</div>
+<div class="word">ottocento – ot-to-tsjen-to – 800</div>
+<div class="word">novecento – no-ve-tsjen-to – 900</div>
+<div class="word">mille – mil-le – 1000</div>
+
+<p>Voorbeelden:</p>
+<ul>
+<li>247 = duecentoquarantasette</li>
+<li>381 = trecentottantuno</li>
+<li>999 = novecentonovantanove</li>
+<li>2000 = duemila</li>
+</ul>
+
+<h3>Voorbeeldzinnen</h3>
+<div class="word">
+<b>Ho ventuno anni.</b>
+<div class="ipa">oo ven-toe-no an-nie</div>
+<div class="translation">Ik ben 21 jaar oud.</div>
+</div>
+<div class="word">
+<b>Ci sono cento persone.</b>
+<div class="ipa">tsjie so-no tsjen-to per-so-ne</div>
+<div class="translation">Er zijn honderd mensen.</div>
+</div>
+`,
+questions: [
+["Hoe zeg je 7 in het Italiaans?",["sei","sette","otto","nove"],1,"Sette betekent zeven."],
+["Wat betekent venti?",["10","12","20","30"],2,"Venti betekent twintig."],
+["Hoe zeg je 40?",["quaranta","cinquanta","trenta","sessanta"],0,"Quaranta is veertig."],
+["Wat is 21 in het Italiaans?",["ventidue","ventuno","ventotto","trentuno"],1,"21 is ventuno."],
+["Wat betekent cento?",["10","100","1000","200"],1,"Cento betekent honderd."],
+["Hoe zeg je 50?",["sessanta","quaranta","cinquanta","settanta"],2,"Cinquanta betekent vijftig."],
+["Wat is 18?",["diciotto","diciassette","diciannove","sedici"],0,"Diciotto betekent achttien."],
+["Wat betekent mille?",["100","500","1000","10"],2,"Mille betekent duizend."],
+["Hoe zeg je 28?",["ventuno","ventotto","trentotto","diciotto"],1,"28 is ventotto."],
+["Wat is 300?",["duecento","trecento","quattrocento","cinquecento"],1,"Trecento betekent driehonderd."]
+],
+translations: [
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Ik ben eenentwintig jaar oud.",answer:"Ho ventuno anni."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Ci sono cento persone.",answer:"Er zijn honderd mensen."},
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Vijftig.",answer:"Cinquanta."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Duecento.",answer:"Tweehonderd."}
+]
+},
+
+{
+title: "Jezelf voorstellen",
+topic: "Het werkwoord ESSERE",
+content: `
+<h3>Jezelf voorstellen</h3>
+<p>Een van de belangrijkste Italiaanse werkwoorden is essere. Dit betekent zijn.</p>
+
+<div class="word">io sono – ie-o so-no – ik ben</div>
+<div class="word">tu sei – toe sèj – jij bent</div>
+<div class="word">lui è – loe-ie è – hij is</div>
+<div class="word">lei è – lèj è – zij is</div>
+<div class="word">noi siamo – noj sjà-mo – wij zijn</div>
+<div class="word">voi siete – voj sjè-te – jullie zijn</div>
+<div class="word">loro sono – lo-ro so-no – zij zijn</div>
+
+<h3>Handige woorden</h3>
+<div class="word">ciao – tsjau – hoi of dag</div>
+<div class="word">buongiorno – bwoon-djor-no – goedemorgen</div>
+<div class="word">buonasera – bwo-na-sè-ra – goedenavond</div>
+<div class="word">arrivederci – ar-rie-ve-der-tsjie – tot ziens</div>
+<div class="word">piacere – pja-tsjee-re – aangenaam</div>
+
+<h3>Voorbeeldzinnen</h3>
+<div class="word">
+<b>Mi chiamo Marco.</b>
+<div class="ipa">mie kjà-mo mar-ko</div>
+<div class="translation">Ik heet Marco.</div>
+</div>
+<div class="word">
+<b>Sono olandese.</b>
+<div class="ipa">so-no o-lan-dee-ze</div>
+<div class="translation">Ik ben Nederlands.</div>
+</div>
+<div class="word">
+<b>Piacere di conoscerti.</b>
+<div class="ipa">pja-tsjee-re die ko-no-sjer-tie</div>
+<div class="translation">Leuk je te ontmoeten.</div>
+</div>
+
+<p>Let op: in het Italiaans wordt het onderwerp vaak weggelaten. Sono Marco betekent dus ook: Ik ben Marco.</p>
+`,
+questions: [
+["Wat betekent sono?",["Ik ben","Jij bent","Hij is","Wij zijn"],0,"Sono betekent ik ben of zij zijn."],
+["Wat betekent ciao?",["Dank je","Hoi of dag","Alsjeblieft","Tot morgen"],1,"Ciao is een informele begroeting."],
+["Hoe zeg je 'jij bent'?",["io sono","tu sei","lei è","noi siamo"],1,"Tu sei betekent jij bent."],
+["Wat betekent buongiorno?",["Goedenavond","Goedemorgen","Tot ziens","Aangenaam"],1,"Buongiorno betekent goedemorgen."],
+["Hoe zeg je 'wij zijn'?",["voi siete","loro sono","noi siamo","tu sei"],2,"Noi siamo betekent wij zijn."],
+["Wat betekent mi chiamo?",["Ik woon","Ik heet","Ik ben","Ik kom"],1,"Mi chiamo betekent ik heet."],
+["Wat betekent piacere?",["Sorry","Dank je","Aangenaam","Dag"],2,"Piacere gebruik je bij een kennismaking."],
+["Hoe zeg je 'hij is'?",["lui è","lei è","tu sei","io sono"],0,"Lui è betekent hij is."],
+["Wat betekent arrivederci?",["Hallo","Tot ziens","Goedemorgen","Welkom"],1,"Arrivederci betekent tot ziens."],
+["Hoe zeg je 'Ik ben Nederlands'?",["Sono italiano","Sono olandese","Mi chiamo","Tu sei olandese"],1,"Sono olandese betekent ik ben Nederlands."]
+],
+translations: [
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Ik heet Marco.",answer:"Mi chiamo Marco."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Sono olandese.",answer:"Ik ben Nederlands."},
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Goedemorgen.",answer:"Buongiorno."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Arrivederci.",answer:"Tot ziens."}
+]
+},
+
+{
+title: "Het werkwoord AVERE",
+topic: "Hebben",
+content: `
+<h3>Het werkwoord avere</h3>
+<p>Avere betekent hebben. Het wordt ook gebruikt om je leeftijd te zeggen.</p>
+
+<div class="word">io ho – ie-o oo – ik heb</div>
+<div class="word">tu hai – toe ai – jij hebt</div>
+<div class="word">lui ha – loe-ie aa – hij heeft</div>
+<div class="word">lei ha – lèj aa – zij heeft</div>
+<div class="word">noi abbiamo – noj ab-bja-mo – wij hebben</div>
+<div class="word">voi avete – voj a-vee-te – jullie hebben</div>
+<div class="word">loro hanno – lo-ro an-no – zij hebben</div>
+
+<h3>Leeftijd</h3>
+<p>In het Italiaans zeg je letterlijk dat je een bepaald aantal jaren hebt.</p>
+
+<div class="word">
+<b>Ho venti anni.</b>
+<div class="ipa">oo ven-tie an-nie</div>
+<div class="translation">Ik ben twintig jaar oud.</div>
+</div>
+
+<div class="word">
+<b>Quanti anni hai?</b>
+<div class="ipa">kwan-tie an-nie ai</div>
+<div class="translation">Hoe oud ben je?</div>
+</div>
+
+<h3>Handige voorbeelden</h3>
+<div class="word">Ho fame – oo faa-me – Ik heb honger.</div>
+<div class="word">Ho sete – oo see-te – Ik heb dorst.</div>
+<div class="word">Ho una macchina – oo oe-na mak-kie-na – Ik heb een auto.</div>
+<div class="word">Hai tempo? – ai tem-po – Heb je tijd?</div>
+`,
+questions: [
+["Wat betekent avere?",["Zijn","Hebben","Gaan","Doen"],1,"Avere betekent hebben."],
+["Wat betekent io ho?",["Ik ben","Ik heb","Ik wil","Ik ga"],1,"Io ho betekent ik heb."],
+["Hoe zeg je 'jij hebt'?",["tu sei","tu hai","io ho","lui ha"],1,"Tu hai betekent jij hebt."],
+["Wat betekent ho fame?",["Ik heb dorst","Ik heb honger","Ik ben moe","Ik ben blij"],1,"Ho fame betekent ik heb honger."],
+["Hoe vraag je hoe oud iemand is?",["Come stai?","Quanti anni hai?","Dove sei?","Chi sei?"],1,"Quanti anni hai? betekent hoe oud ben je?"],
+["Wat betekent noi abbiamo?",["Wij zijn","Wij hebben","Jullie hebben","Zij hebben"],1,"Noi abbiamo betekent wij hebben."],
+["Wat betekent ho sete?",["Ik heb honger","Ik heb dorst","Ik heb tijd","Ik heb geld"],1,"Ho sete betekent ik heb dorst."],
+["Hoe zeg je 'jullie hebben'?",["voi avete","loro hanno","noi abbiamo","tu hai"],0,"Voi avete betekent jullie hebben."],
+["Wat betekent macchina?",["Huis","Auto","Fiets","Tafel"],1,"Macchina betekent auto."],
+["Wat betekent tempo?",["Tijd","Weer","Werk","Water"],0,"Tempo betekent tijd."]
+],
+translations: [
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Ik heb honger.",answer:"Ho fame."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Ho sete.",answer:"Ik heb dorst."},
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Ik ben twintig jaar oud.",answer:"Ho venti anni."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Tu hai.",answer:"Jij hebt."}
+]
+},
+
+{
+title: "Regelmatige werkwoorden",
+topic: "Werkwoorden op -are, -ere en -ire",
+content: `
+<h3>Werkwoorden vervoegen</h3>
+<p>Italiaanse regelmatige werkwoorden eindigen vaak op -are, -ere of -ire. De uitgang verandert afhankelijk van wie iets doet.</p>
+
+<h3>Parlare – spreken</h3>
+<div class="word">io parlo – par-lo – ik spreek</div>
+<div class="word">tu parli – par-lie – jij spreekt</div>
+<div class="word">lui parla – par-la – hij spreekt</div>
+<div class="word">noi parliamo – par-lja-mo – wij spreken</div>
+<div class="word">voi parlate – par-la-te – jullie spreken</div>
+<div class="word">loro parlano – par-la-no – zij spreken</div>
+
+<h3>Andere werkwoorden</h3>
+<div class="word">mangiare – man-dja-re – eten</div>
+<div class="word">dormire – dor-mie-re – slapen</div>
+<div class="word">vivere – vie-ve-re – leven</div>
+<div class="word">leggere – led-dje-re – lezen</div>
+<div class="word">scrivere – skrie-ve-re – schrijven</div>
+
+<h3>Voorbeeldzinnen</h3>
+<div class="word">
+<b>Parlo italiano.</b>
+<div class="ipa">par-lo ie-ta-lja-no</div>
+<div class="translation">Ik spreek Italiaans.</div>
+</div>
+
+<div class="word">
+<b>Maria mangia una pizza.</b>
+<div class="ipa">ma-rie-a man-dja oe-na piet-tsa</div>
+<div class="translation">Maria eet een pizza.</div>
+</div>
+
+<div class="word">
+<b>Noi dormiamo.</b>
+<div class="ipa">noj dor-mja-mo</div>
+<div class="translation">Wij slapen.</div>
+</div>
+`,
+questions: [
+["Wat betekent parlare?",["Eten","Spreken","Slapen","Lezen"],1,"Parlare betekent spreken."],
+["Hoe zeg je 'ik spreek'?",["parli","parla","parlo","parlano"],2,"Parlo betekent ik spreek."],
+["Wat betekent mangiare?",["Eten","Drinken","Werken","Wonen"],0,"Mangiare betekent eten."],
+["Wat betekent dormire?",["Lezen","Slapen","Schrijven","Spreken"],1,"Dormire betekent slapen."],
+["Hoe zeg je 'wij spreken'?",["noi parliamo","voi parlate","tu parli","io parlo"],0,"Noi parliamo betekent wij spreken."],
+["Wat betekent leggere?",["Schrijven","Lezen","Eten","Wonen"],1,"Leggere betekent lezen."],
+["Welke uitgang heeft parlare?",["-ere","-ire","-are","-oso"],2,"Parlare eindigt op -are."],
+["Wat betekent scrivere?",["Schrijven","Slapen","Leven","Eten"],0,"Scrivere betekent schrijven."],
+["Hoe zeg je 'jij spreekt'?",["tu parla","tu parli","tu parlo","tu parlano"],1,"Tu parli betekent jij spreekt."],
+["Wat betekent vivere?",["Leven","Lopen","Lezen","Kijken"],0,"Vivere betekent leven."]
+],
+translations: [
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Ik spreek Italiaans.",answer:"Parlo italiano."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Maria mangia una pizza.",answer:"Maria eet een pizza."},
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Wij slapen.",answer:"Noi dormiamo."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Scrivere.",answer:"Schrijven."}
+]
+},
+
+{
+title: "Lidwoorden",
+topic: "IL, LA, UN en UNA",
+content: `
+<h3>Bepaalde lidwoorden</h3>
+<p>Italiaans kent mannelijke en vrouwelijke woorden. Het lidwoord past zich daaraan aan.</p>
+
+<div class="word">il libro – il lie-bro – het boek</div>
+<div class="word">la casa – la kaa-za – het huis</div>
+<div class="word">lo studente – loe stoe-den-te – de student</div>
+<div class="word">l'amico – la-mie-ko – de vriend</div>
+<div class="word">l'amica – la-mie-ka – de vriendin</div>
+
+<h3>Onbepaalde lidwoorden</h3>
+<div class="word">un libro – oen lie-bro – een boek</div>
+<div class="word">una casa – oe-na kaa-za – een huis</div>
+<div class="word">uno studente – oe-no stoe-den-te – een student</div>
+<div class="word">un'amica – oe-na-mie-ka – een vriendin</div>
+
+<h3>Belangrijke regels</h3>
+<ul>
+<li><b>Il</b> gebruik je bij veel mannelijke woorden.</li>
+<li><b>La</b> gebruik je bij vrouwelijke woorden.</li>
+<li><b>Lo</b> gebruik je onder andere bij mannelijke woorden die beginnen met s + medeklinker.</li>
+<li><b>Un</b> gebruik je bij veel mannelijke woorden.</li>
+<li><b>Una</b> gebruik je bij vrouwelijke woorden.</li>
+<li><b>Uno</b> gebruik je onder andere bij woorden die beginnen met s + medeklinker.</li>
+</ul>
+
+<p>Let op: het Nederlandse 'het' of 'de' vertaalt niet altijd op dezelfde manier naar het Italiaans. Leer daarom zelfstandige naamwoorden bij voorkeur samen met hun lidwoord.</p>
+`,
+questions: [
+["Wat betekent il libro?",["Het huis","Het boek","De tafel","De auto"],1,"Il libro betekent het boek."],
+["Welk lidwoord hoort bij casa?",["il","lo","la","un"],2,"Casa is vrouwelijk: la casa."],
+["Wat betekent un libro?",["Een boek","Het boek","Een huis","De vriend"],0,"Un libro betekent een boek."],
+["Welk lidwoord gebruik je bij studente?",["uno","una","la","un'"],0,"Uno studente is correct."],
+["Wat betekent l'amica?",["De vriend","De vriendin","Het boek","De student"],1,"L'amica betekent de vriendin."],
+["Wat is het onbepaalde lidwoord bij casa?",["un","uno","una","il"],2,"Una casa betekent een huis."],
+["Wat betekent lo studente?",["De student","De leraar","Het huis","De vriend"],0,"Lo studente betekent de student."],
+["Wat betekent un'amica?",["Een vriend","Een vriendin","Een boek","Een student"],1,"Un'amica betekent een vriendin."],
+["Welk lidwoord hoort bij libro?",["la","lo","il","una"],2,"Il libro is correct."],
+["Wat betekent una casa?",["Het huis","Een huis","De auto","Een boek"],1,"Una casa betekent een huis."]
+],
+translations: [
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Het boek.",answer:"Il libro."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Una casa.",answer:"Een huis."},
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Een vriendin.",answer:"Un'amica."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Lo studente.",answer:"De student."}
+]
+},
+
+{
+title: "Meervoud",
+topic: "Enkelvoud en meervoud",
+content: `
+<h3>Woorden veranderen</h3>
+<p>In het Italiaans veranderen veel zelfstandige naamwoorden in het meervoud.</p>
+
+<div class="word">libro → libri – lie-bro → lie-brie – boek → boeken</div>
+<div class="word">casa → case – kaa-za → kaa-ze – huis → huizen</div>
+<div class="word">ragazzo → ragazzi – ra-gat-tso → ra-gat-tsie – jongen → jongens</div>
+<div class="word">ragazza → ragazze – ra-gat-tsa → ra-gat-tse – meisje → meisjes</div>
+
+<h3>Belangrijke regels</h3>
+<ul>
+<li>Veel mannelijke woorden op -o veranderen naar -i.</li>
+<li>Veel vrouwelijke woorden op -a veranderen naar -e.</li>
+<li>Woorden op -e veranderen vaak naar -i.</li>
+</ul>
+
+<div class="word">fiore → fiori – fjo-re → fjo-rie – bloem → bloemen</div>
+<div class="word">notte → notti – not-te → not-tie – nacht → nachten</div>
+
+<h3>Voorbeeldzinnen</h3>
+<div class="word">
+<b>Ho due libri.</b>
+<div class="ipa">oo doe-ee lie-brie</div>
+<div class="translation">Ik heb twee boeken.</div>
+</div>
+<div class="word">
+<b>Le case sono grandi.</b>
+<div class="ipa">le kaa-ze so-no gran-die</div>
+<div class="translation">De huizen zijn groot.</div>
+</div>
+`,
+questions: [
+["Wat is het meervoud van libro?",["libri","libre","libros","libra"],0,"Libro verandert in libri."],
+["Wat is het meervoud van casa?",["casi","case","caso","casas"],1,"Casa verandert in case."],
+["Wat betekent ragazzi?",["Meisjes","Jongens","Boeken","Huizen"],1,"Ragazzi betekent jongens."],
+["Wat wordt het meervoud van fiore?",["fiora","fiori","fiore","fiores"],1,"Fiore wordt fiori."],
+["Welke uitgang krijgt een mannelijk woord op -o vaak?",["-a","-e","-i","-u"],2,"De uitgang wordt vaak -i."],
+["Wat betekent due libri?",["Twee huizen","Twee boeken","Twee bloemen","Twee nachten"],1,"Due libri betekent twee boeken."],
+["Wat is het meervoud van ragazza?",["ragazzi","ragazze","ragazzo","ragazze"],1,"Ragazza wordt ragazze."],
+["Wat wordt notte in het meervoud?",["notte","notti","notta","nottas"],1,"Notte wordt notti."],
+["Wat betekent case?",["Boeken","Bloemen","Huizen","Jongens"],2,"Case betekent huizen."],
+["Wat betekent libri?",["Boeken","Huis","Bloem","Nacht"],0,"Libri betekent boeken."]
+],
+translations: [
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Twee boeken.",answer:"Due libri."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Le case.",answer:"De huizen."},
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: De jongens.",answer:"I ragazzi."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Le ragazze.",answer:"De meisjes."}
+]
+},
+
+{
+title: "Bijvoeglijke naamwoorden en kleuren",
+topic: "Beschrijven",
+content: `
+<h3>Eigenschappen beschrijven</h3>
+<div class="word">grande – gran-de – groot</div>
+<div class="word">piccolo – pik-ko-lo – klein</div>
+<div class="word">bello – bel-lo – mooi</div>
+<div class="word">nuovo – nwo-vo – nieuw</div>
+<div class="word">vecchio – vek-kjo – oud</div>
+<div class="word">buono – bwo-no – goed of lekker</div>
+
+<h3>Kleuren</h3>
+<div class="word">rosso – ros-so – rood</div>
+<div class="word">blu – bloe – blauw</div>
+<div class="word">verde – ver-de – groen</div>
+<div class="word">giallo – djal-lo – geel</div>
+<div class="word">nero – nee-ro – zwart</div>
+<div class="word">bianco – bjan-ko – wit</div>
+
+<h3>Bijvoeglijke naamwoorden aanpassen</h3>
+<p>Bijvoeglijke naamwoorden passen zich vaak aan het geslacht en aantal van het zelfstandig naamwoord aan.</p>
+<ul>
+<li>un libro rosso – een rood boek</li>
+<li>una casa rossa – een rood huis</li>
+<li>libri rossi – rode boeken</li>
+<li>case rosse – rode huizen</li>
+</ul>
+
+<h3>Voorbeeldzinnen</h3>
+<div class="word">
+<b>La macchina è rossa.</b>
+<div class="ipa">la mak-kie-na è ros-sa</div>
+<div class="translation">De auto is rood.</div>
+</div>
+<div class="word">
+<b>Il cane è piccolo.</b>
+<div class="ipa">il kaa-ne è pik-ko-lo</div>
+<div class="translation">De hond is klein.</div>
+</div>
+`,
+questions: [
+["Wat betekent rosso?",["Blauw","Rood","Groen","Geel"],1,"Rosso betekent rood."],
+["Wat betekent grande?",["Klein","Groot","Nieuw","Oud"],1,"Grande betekent groot."],
+["Wat betekent verde?",["Groen","Wit","Zwart","Rood"],0,"Verde betekent groen."],
+["Wat betekent piccolo?",["Mooi","Klein","Groot","Lekker"],1,"Piccolo betekent klein."],
+["Wat betekent giallo?",["Geel","Blauw","Zwart","Wit"],0,"Giallo betekent geel."],
+["Wat betekent bello?",["Oud","Mooi","Nieuw","Klein"],1,"Bello betekent mooi."],
+["Wat betekent bianco?",["Zwart","Wit","Groen","Rood"],1,"Bianco betekent wit."],
+["Wat betekent nuovo?",["Nieuw","Oud","Groot","Klein"],0,"Nuovo betekent nieuw."],
+["Wat betekent nero?",["Geel","Blauw","Zwart","Wit"],2,"Nero betekent zwart."],
+["Wat betekent buono?",["Slecht","Goed of lekker","Oud","Groot"],1,"Buono betekent goed of lekker."]
+],
+translations: [
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: De auto is rood.",answer:"La macchina è rossa."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Il cane è piccolo.",answer:"De hond is klein."},
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Het huis is groot.",answer:"La casa è grande."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Il libro è nuovo.",answer:"Het boek is nieuw."}
+]
+},
+
+{
+title: "Vragen en ontkenningen",
+topic: "Vragen stellen",
+content: `
+<h3>Vraagwoorden</h3>
+<div class="word">chi – kie – wie</div>
+<div class="word">che cosa – kee ko-za – wat</div>
+<div class="word">dove – do-ve – waar</div>
+<div class="word">quando – kwan-do – wanneer</div>
+<div class="word">perché – per-kee – waarom</div>
+<div class="word">come – ko-me – hoe</div>
+<div class="word">quanto – kwan-to – hoeveel</div>
+
+<h3>Vragen stellen</h3>
+<div class="word">
+<b>Come stai?</b>
+<div class="ipa">ko-me stai</div>
+<div class="translation">Hoe gaat het?</div>
+</div>
+<div class="word">
+<b>Dove abiti?</b>
+<div class="ipa">do-ve aa-bie-tie</div>
+<div class="translation">Waar woon je?</div>
+</div>
+<div class="word">
+<b>Che cosa fai?</b>
+<div class="ipa">kee ko-za fai</div>
+<div class="translation">Wat doe je?</div>
+</div>
+
+<h3>Ontkennen met NON</h3>
+<p>Om een zin ontkennend te maken, zet je non voor het werkwoord.</p>
+<div class="word">
+<b>Non parlo italiano.</b>
+<div class="ipa">non par-lo ie-ta-lja-no</div>
+<div class="translation">Ik spreek geen Italiaans.</div>
+</div>
+<div class="word">
+<b>Non ho fame.</b>
+<div class="ipa">non oo faa-me</div>
+<div class="translation">Ik heb geen honger.</div>
+</div>
+
+<h3>Voorbeeldvragen</h3>
+<div class="word">
+<b>Quanto costa?</b>
+<div class="ipa">kwan-to kos-ta</div>
+<div class="translation">Hoeveel kost het?</div>
+</div>
+<div class="word">
+<b>Perché sei qui?</b>
+<div class="ipa">per-kee sèj kwie</div>
+<div class="translation">Waarom ben je hier?</div>
+</div>
+`,
+questions: [
+["Wat betekent dove?",["Wie","Waar","Wanneer","Hoe"],1,"Dove betekent waar."],
+["Wat betekent perché?",["Waarom","Hoeveel","Waar","Wat"],0,"Perché betekent waarom."],
+["Hoe zeg je 'hoe gaat het?'",["Dove sei?","Come stai?","Quanto costa?","Chi sei?"],1,"Come stai? betekent hoe gaat het?."],
+["Wat betekent non?",["Wel","Niet of geen","Waarom","Wanneer"],1,"Non maakt een zin ontkennend."],
+["Wat betekent quanto?",["Wie","Waar","Hoeveel","Wat"],2,"Quanto betekent hoeveel."],
+["Hoe zeg je 'waar woon je?'",["Dove abiti?","Come stai?","Chi sei?","Che cosa fai?"],0,"Dove abiti? betekent waar woon je?."],
+["Wat betekent chi?",["Wie","Wat","Waar","Hoe"],0,"Chi betekent wie."],
+["Wat betekent non ho fame?",["Ik heb honger","Ik heb geen honger","Ik ben moe","Ik heb dorst"],1,"Non ho fame betekent ik heb geen honger."],
+["Wat betekent quando?",["Waarom","Wanneer","Hoeveel","Wie"],1,"Quando betekent wanneer."],
+["Wat betekent quanto costa?",["Waar is het?","Hoe gaat het?","Hoeveel kost het?","Wie ben jij?"],2,"Quanto costa? betekent hoeveel kost het?."]
+],
+translations: [
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Hoe gaat het?",answer:"Come stai?"},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Dove abiti?",answer:"Waar woon je?"},
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Ik heb geen honger.",answer:"Non ho fame."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Quanto costa?",answer:"Hoeveel kost het?"}
+]
+},
+
+{
+title: "Getallen, dagen en maanden",
+topic: "Tijd en kalender",
+content: `
+<h3>Dagen van de week</h3>
+<div class="word">lunedì – loe-ne-die – maandag</div>
+<div class="word">martedì – mar-te-die – dinsdag</div>
+<div class="word">mercoledì – mer-ko-le-die – woensdag</div>
+<div class="word">giovedì – djo-ve-die – donderdag</div>
+<div class="word">venerdì – ve-ner-die – vrijdag</div>
+<div class="word">sabato – saa-ba-to – zaterdag</div>
+<div class="word">domenica – do-me-nie-ka – zondag</div>
+
+<h3>Maanden</h3>
+<div class="word">gennaio – djen-na-jo – januari</div>
+<div class="word">febbraio – feb-bra-jo – februari</div>
+<div class="word">marzo – mar-tso – maart</div>
+<div class="word">aprile – a-prie-le – april</div>
+<div class="word">maggio – mad-djo – mei</div>
+<div class="word">giugno – djoen-jo – juni</div>
+<div class="word">luglio – loel-jo – juli</div>
+<div class="word">agosto – a-gos-to – augustus</div>
+<div class="word">settembre – set-tem-bre – september</div>
+<div class="word">ottobre – ot-to-bre – oktober</div>
+<div class="word">novembre – no-vem-bre – november</div>
+<div class="word">dicembre – die-tsjem-bre – december</div>
+
+<h3>Handige tijdswoorden</h3>
+<div class="word">oggi – od-djie – vandaag</div>
+<div class="word">domani – do-maa-nie – morgen</div>
+<div class="word">ieri – je-rie – gisteren</div>
+<div class="word">settimana – set-tie-maa-na – week</div>
+<div class="word">mese – mee-ze – maand</div>
+<div class="word">anno – an-no – jaar</div>
+
+<h3>Voorbeeldzinnen</h3>
+<div class="word">
+<b>Oggi è lunedì.</b>
+<div class="ipa">od-djie è loe-ne-die</div>
+<div class="translation">Vandaag is het maandag.</div>
+</div>
+<div class="word">
+<b>Il mio compleanno è a maggio.</b>
+<div class="ipa">il mie-o kom-ple-an-no è aa mad-djo</div>
+<div class="translation">Mijn verjaardag is in mei.</div>
+</div>
+`,
+questions: [
+["Wat betekent lunedì?",["Maandag","Dinsdag","Woensdag","Zondag"],0,"Lunedì betekent maandag."],
+["Wat betekent venerdì?",["Donderdag","Vrijdag","Zaterdag","Zondag"],1,"Venerdì betekent vrijdag."],
+["Welke maand is agosto?",["April","Juni","Augustus","Oktober"],2,"Agosto betekent augustus."],
+["Wat betekent domani?",["Vandaag","Gisteren","Morgen","Week"],2,"Domani betekent morgen."],
+["Wat betekent ieri?",["Vandaag","Gisteren","Morgen","Jaar"],1,"Ieri betekent gisteren."],
+["Welke dag is sabato?",["Vrijdag","Zaterdag","Zondag","Maandag"],1,"Sabato betekent zaterdag."],
+["Wat betekent dicembre?",["November","December","Januari","Februari"],1,"Dicembre betekent december."],
+["Wat betekent settimana?",["Maand","Jaar","Week","Dag"],2,"Settimana betekent week."],
+["Welke maand is maggio?",["Maart","Mei","Juni","Juli"],1,"Maggio betekent mei."],
+["Wat betekent oggi?",["Morgen","Gisteren","Vandaag","Volgende week"],2,"Oggi betekent vandaag."]
+],
+translations: [
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Vandaag is het maandag.",answer:"Oggi è lunedì."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Domani è martedì.",answer:"Morgen is het dinsdag."},
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: December.",answer:"Dicembre."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Il mio compleanno è a maggio.",answer:"Mijn verjaardag is in mei."}
+]
+},
+
+{
+title: "Onregelmatige werkwoorden",
+topic: "Essere, avere, andare en fare",
+content: `
+<h3>Essere – zijn</h3>
+<div class="word">io sono – ie-o so-no – ik ben</div>
+<div class="word">tu sei – toe sèj – jij bent</div>
+<div class="word">lui/lei è – loe-ie/lèj è – hij/zij is</div>
+<div class="word">noi siamo – noj sjaa-mo – wij zijn</div>
+<div class="word">voi siete – voj sjè-te – jullie zijn</div>
+<div class="word">loro sono – lo-ro so-no – zij zijn</div>
+
+<h3>Avere – hebben</h3>
+<div class="word">io ho – ie-o oo – ik heb</div>
+<div class="word">tu hai – toe ai – jij hebt</div>
+<div class="word">lui/lei ha – loe-ie/lèj aa – hij/zij heeft</div>
+<div class="word">noi abbiamo – noj ab-bjaa-mo – wij hebben</div>
+
+<h3>Andare – gaan</h3>
+<div class="word">io vado – va-do – ik ga</div>
+<div class="word">tu vai – vaai – jij gaat</div>
+<div class="word">lui/lei va – va – hij/zij gaat</div>
+<div class="word">noi andiamo – an-djaa-mo – wij gaan</div>
+
+<h3>Fare – doen of maken</h3>
+<div class="word">io faccio – fat-tsjo – ik doe</div>
+<div class="word">tu fai – fai – jij doet</div>
+<div class="word">lui/lei fa – fa – hij/zij doet</div>
+<div class="word">noi facciamo – fat-tsjaa-mo – wij doen</div>
+
+<h3>Voorbeeldzinnen</h3>
+<div class="word">
+<b>Vado a casa.</b>
+<div class="ipa">vaa-do aa kaa-za</div>
+<div class="translation">Ik ga naar huis.</div>
+</div>
+<div class="word">
+<b>Faccio colazione.</b>
+<div class="ipa">fat-tsjo ko-la-tsjo-ne</div>
+<div class="translation">Ik ontbijt.</div>
+</div>
+<div class="word">
+<b>Siamo italiani.</b>
+<div class="ipa">sjaa-mo ie-ta-ljaa-nie</div>
+<div class="translation">Wij zijn Italianen.</div>
+</div>
+`,
+questions: [
+["Wat betekent andare?",["Zijn","Hebben","Gaan","Doen"],2,"Andare betekent gaan."],
+["Hoe zeg je 'ik ga'?",["vado","vai","va","andiamo"],0,"Vado betekent ik ga."],
+["Wat betekent fare?",["Maken of doen","Slapen","Eten","Wonen"],0,"Fare betekent maken of doen."],
+["Wat betekent faccio?",["Ik ga","Ik ben","Ik doe","Ik heb"],2,"Faccio betekent ik doe of maak."],
+["Hoe zeg je 'wij gaan'?",["voi andate","noi andiamo","loro vanno","io vado"],1,"Noi andiamo betekent wij gaan."],
+["Wat betekent siamo?",["Wij hebben","Wij zijn","Wij gaan","Wij doen"],1,"Siamo betekent wij zijn."],
+["Hoe zeg je 'jij gaat'?",["tu vai","tu vado","tu va","tu sono"],0,"Tu vai betekent jij gaat."],
+["Wat betekent facciamo?",["Jullie doen","Wij doen","Ik doe","Zij gaan"],1,"Facciamo betekent wij doen."],
+["Wat betekent vado a casa?",["Ik ben thuis","Ik ga naar huis","Ik heb een huis","Ik maak het huis"],1,"Vado a casa betekent ik ga naar huis."],
+["Wat betekent colazione?",["Avondeten","Lunch","Ontbijt","Drinken"],2,"Colazione betekent ontbijt."]
+],
+translations: [
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Ik ga naar huis.",answer:"Vado a casa."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Faccio colazione.",answer:"Ik ontbijt."},
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Wij gaan.",answer:"Noi andiamo."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Siamo italiani.",answer:"Wij zijn Italianen."}
+]
+},
+
+{
+title: "Bezittelijke voornaamwoorden",
+topic: "Mijn, jouw, zijn en haar",
+content: `
+<h3>Bezittelijke woorden</h3>
+<p>Met bezittelijke voornaamwoorden geef je aan van wie iets is.</p>
+
+<div class="word">mio – mie-o – mijn (mannelijk enkelvoud)</div>
+<div class="word">mia – mie-a – mijn (vrouwelijk enkelvoud)</div>
+<div class="word">tuo – toe-o – jouw (mannelijk enkelvoud)</div>
+<div class="word">tua – toe-a – jouw (vrouwelijk enkelvoud)</div>
+<div class="word">suo – soe-o – zijn of haar (mannelijk enkelvoud)</div>
+<div class="word">sua – soe-a – zijn of haar (vrouwelijk enkelvoud)</div>
+<div class="word">nostro – nos-tro – ons (mannelijk enkelvoud)</div>
+<div class="word">nostra – nos-tra – ons (vrouwelijk enkelvoud)</div>
+<div class="word">vostro – vos-tro – jullie (mannelijk enkelvoud)</div>
+<div class="word">vostra – vos-tra – jullie (vrouwelijk enkelvoud)</div>
+
+<h3>Voorbeelden</h3>
+<div class="word">
+<b>Il mio libro.</b>
+<div class="ipa">il mie-o lie-bro</div>
+<div class="translation">Mijn boek.</div>
+</div>
+<div class="word">
+<b>La tua casa.</b>
+<div class="ipa">la toe-a kaa-za</div>
+<div class="translation">Jouw huis.</div>
+</div>
+<div class="word">
+<b>La sua macchina.</b>
+<div class="ipa">la soe-a mak-kie-na</div>
+<div class="translation">Zijn of haar auto.</div>
+</div>
+
+<p>Let op: het bezittelijke woord past zich aan het zelfstandig naamwoord aan, niet aan de persoon die bezit.</p>
+<p>Bij familieleden in het enkelvoud wordt het lidwoord vaak weggelaten: mia madre (mijn moeder).</p>
+`,
+questions: [
+["Wat betekent mio?",["Jouw","Mijn","Zijn","Ons"],1,"Mio betekent mijn bij een mannelijk enkelvoud."],
+["Wat betekent mia?",["Mijn","Jouw","Haar","Jullie"],0,"Mia betekent mijn bij een vrouwelijk enkelvoud."],
+["Hoe zeg je 'jouw huis'?",["il mio libro","la tua casa","la sua macchina","nostro libro"],1,"La tua casa betekent jouw huis."],
+["Wat betekent nostro?",["Mijn","Jouw","Ons","Jullie"],2,"Nostro betekent ons bij een mannelijk enkelvoud."],
+["Wat betekent suo?",["Zijn of haar","Mijn","Jouw","Hun"],0,"Suo betekent zijn of haar."],
+["Hoe zeg je 'mijn boek'?",["la mia casa","il mio libro","il tuo libro","la sua casa"],1,"Il mio libro betekent mijn boek."],
+["Wat betekent vostra?",["Ons","Mijn","Jullie","Zijn"],2,"Vostra betekent jullie bij een vrouwelijk enkelvoud."],
+["Wat betekent la sua macchina?",["Mijn auto","Jouw auto","Zijn of haar auto","Onze auto"],2,"La sua macchina betekent zijn of haar auto."],
+["Wat betekent tua?",["Jouw","Mijn","Ons","Hun"],0,"Tua betekent jouw bij een vrouwelijk enkelvoud."],
+["Wat betekent la mia madre?",["Mijn moeder","Jouw moeder","Zijn moeder","Onze moeder"],0,"Mia madre betekent mijn moeder. Het lidwoord wordt normaal weggelaten."]
+],
+translations: [
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Mijn boek.",answer:"Il mio libro."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: La tua casa.",answer:"Jouw huis."},
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Mijn moeder.",answer:"Mia madre."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: La sua macchina.",answer:"Zijn of haar auto."}
+]
+},
+
+{
+title: "Eten, drinken en bestellen",
+topic: "In een restaurant",
+content: `
+<h3>Eten en drinken</h3>
+<div class="word">il pane – il paa-ne – het brood</div>
+<div class="word">la pasta – la pas-ta – de pasta</div>
+<div class="word">la pizza – la piet-sa – de pizza</div>
+<div class="word">il formaggio – il for-mad-djo – de kaas</div>
+<div class="word">la carne – la kar-ne – het vlees</div>
+<div class="word">il pesce – il pesj-sje – de vis</div>
+<div class="word">l'acqua – lak-kwa – het water</div>
+<div class="word">il caffè – il kaf-fè – de koffie</div>
+<div class="word">il vino – il vie-no – de wijn</div>
+<div class="word">il latte – il lat-te – de melk</div>
+
+<h3>Bestellen</h3>
+<div class="word">Vorrei... – vor-rèj – Ik zou graag ... willen</div>
+<div class="word">Per favore – per fa-vo-re – Alstublieft</div>
+<div class="word">Il conto – il kon-to – De rekening</div>
+<div class="word">Il menù – il me-noe – De menukaart</div>
+<div class="word">Quanto costa? – kwan-to kos-ta – Hoeveel kost het?</div>
+<div class="word">Un tavolo per due – oen taa-vo-lo per doe-e – Een tafel voor twee</div>
+
+<h3>Voorbeeldgesprek</h3>
+<div class="word">
+<b>Vorrei una pizza, per favore.</b>
+<div class="ipa">vor-rèj oe-na piet-sa per fa-vo-re</div>
+<div class="translation">Ik zou graag een pizza willen, alstublieft.</div>
+</div>
+<div class="word">
+<b>Vorrei anche dell'acqua.</b>
+<div class="ipa">vor-rèj an-ke del-lak-kwa</div>
+<div class="translation">Ik zou ook graag water willen.</div>
+</div>
+<div class="word">
+<b>Il conto, per favore.</b>
+<div class="ipa">il kon-to per fa-vo-re</div>
+<div class="translation">De rekening, alstublieft.</div>
+</div>
+`,
+questions: [
+["Wat betekent il pane?",["De kaas","Het brood","De vis","Het vlees"],1,"Il pane betekent het brood."],
+["Hoe zeg je water?",["Il vino","Il latte","L'acqua","Il caffè"],2,"L'acqua betekent water."],
+["Wat betekent vorrei?",["Ik wil niet","Ik zou graag willen","Ik heb","Ik ga"],1,"Vorrei is een beleefde manier om iets te bestellen."],
+["Hoe vraag je om de rekening?",["Il menù","Il conto","Quanto costa?","Per favore"],1,"Il conto betekent de rekening."],
+["Wat betekent quanto costa?",["Wat is dit?","Hoeveel kost het?","Waar is het?","Wat wil je?"],1,"Quanto costa betekent hoeveel kost het?"],
+["Wat betekent il pesce?",["Het vlees","De kaas","De vis","Het brood"],2,"Il pesce betekent de vis."],
+["Hoe zeg je koffie?",["Il caffè","Il vino","Il latte","L'acqua"],0,"Il caffè betekent koffie."],
+["Wat betekent un tavolo per due?",["Een tafel voor twee","Een pizza voor twee","De rekening","Een tafel voor vier"],0,"Un tavolo per due betekent een tafel voor twee."],
+["Wat betekent per favore?",["Dank je","Goedemorgen","Alstublieft","Tot ziens"],2,"Per favore betekent alstublieft."],
+["Hoe zeg je 'Ik zou graag een pizza willen'?",["Vorrei una pizza","Ho una pizza","Sono una pizza","Vado una pizza"],0,"Vorrei una pizza betekent ik zou graag een pizza willen."]
+],
+translations: [
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Ik zou graag een pizza willen.",answer:"Vorrei una pizza."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Il conto, per favore.",answer:"De rekening, alstublieft."},
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Hoeveel kost het?",answer:"Quanto costa?"},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Vorrei anche dell'acqua.",answer:"Ik zou ook graag water willen."}
+]
+},
+
+{
+title: "Familie en mensen beschrijven",
+topic: "Familieleden en uiterlijk",
+content: `
+<h3>Familieleden</h3>
+<div class="word">la famiglia – la fa-miel-ja – de familie</div>
+<div class="word">la madre – la maa-dre – de moeder</div>
+<div class="word">il padre – il paa-dre – de vader</div>
+<div class="word">il fratello – il fra-tel-lo – de broer</div>
+<div class="word">la sorella – la so-rel-la – de zus</div>
+<div class="word">il figlio – il fiel-jo – de zoon</div>
+<div class="word">la figlia – la fiel-ja – de dochter</div>
+<div class="word">il marito – il ma-rie-to – de echtgenoot</div>
+<div class="word">la moglie – la mol-je – de echtgenote</div>
+
+<h3>Mensen beschrijven</h3>
+<div class="word">alto – al-to – lang</div>
+<div class="word">basso – bas-so – klein (van lengte)</div>
+<div class="word">giovane – djo-vaa-ne – jong</div>
+<div class="word">vecchio – vek-kjo – oud</div>
+<div class="word">simpatico – sim-paa-tie-ko – aardig</div>
+<div class="word">gentile – djen-tie-le – vriendelijk</div>
+<div class="word">bello – bel-lo – mooi</div>
+<div class="word">intelligente – in-tel-lie-djen-te – intelligent</div>
+
+<h3>Voorbeeldzinnen</h3>
+<div class="word">
+<b>Mia sorella è giovane.</b>
+<div class="ipa">mie-a so-rel-la è djo-vaa-ne</div>
+<div class="translation">Mijn zus is jong.</div>
+</div>
+<div class="word">
+<b>Mio padre è alto.</b>
+<div class="ipa">mie-o paa-dre è al-to</div>
+<div class="translation">Mijn vader is lang.</div>
+</div>
+<div class="word">
+<b>La mia famiglia è simpatica.</b>
+<div class="ipa">la mie-a fa-miel-ja è sim-paa-tie-ka</div>
+<div class="translation">Mijn familie is aardig.</div>
+</div>
+`,
+questions: [
+["Wat betekent la madre?",["De vader","De moeder","De zus","De dochter"],1,"La madre betekent de moeder."],
+["Hoe zeg je broer?",["Il fratello","La sorella","Il figlio","Il padre"],0,"Il fratello betekent de broer."],
+["Wat betekent giovane?",["Oud","Lang","Jong","Aardig"],2,"Giovane betekent jong."],
+["Wat betekent alto?",["Klein","Lang","Mooi","Vriendelijk"],1,"Alto betekent lang."],
+["Hoe zeg je familie?",["La famiglia","La figlia","La madre","La moglie"],0,"La famiglia betekent de familie."],
+["Wat betekent simpatico?",["Intelligent","Aardig","Oud","Klein"],1,"Simpatico betekent aardig."],
+["Wat betekent la sorella?",["De broer","De moeder","De zus","De dochter"],2,"La sorella betekent de zus."],
+["Hoe zeg je vader?",["Il figlio","Il marito","Il padre","Il fratello"],2,"Il padre betekent de vader."],
+["Wat betekent bello?",["Mooi","Jong","Lang","Vriendelijk"],0,"Bello betekent mooi."],
+["Wat betekent mia sorella è giovane?",["Mijn zus is jong","Mijn moeder is oud","Mijn zus is lang","Mijn vader is jong"],0,"Mia sorella è giovane betekent mijn zus is jong."]
+],
+translations: [
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Mijn zus is jong.",answer:"Mia sorella è giovane."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Mio padre è alto.",answer:"Mijn vader is lang."},
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: De familie.",answer:"La famiglia."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: La mia famiglia è simpatica.",answer:"Mijn familie is aardig."}
+]
+},
+
+{
+title: "De klok en dagelijkse routines",
+topic: "Tijd aangeven en dagelijkse activiteiten",
+content: `
+<h3>De tijd vragen</h3>
+<div class="word">Che ora è? – kee o-ra è – Hoe laat is het?</div>
+<div class="word">È l'una – è loe-na – Het is één uur</div>
+<div class="word">Sono le due – so-no le doe-e – Het is twee uur</div>
+<div class="word">Sono le tre – so-no le tre – Het is drie uur</div>
+<div class="word">Sono le quattro – so-no le kwat-tro – Het is vier uur</div>
+<div class="word">È mezzogiorno – è med-dzo-djor-no – Het is twaalf uur 's middags</div>
+<div class="word">È mezzanotte – è med-dza-not-te – Het is middernacht</div>
+
+<h3>Dagelijkse activiteiten</h3>
+<div class="word">svegliarsi – zve-ljaar-sie – wakker worden</div>
+<div class="word">alzarsi – al-tsaar-sie – opstaan</div>
+<div class="word">fare colazione – faa-re ko-la-tsjo-ne – ontbijten</div>
+<div class="word">lavorare – la-vo-raa-re – werken</div>
+<div class="word">pranzare – pran-tsaa-re – lunchen</div>
+<div class="word">tornare a casa – tor-na-re aa kaa-za – naar huis teruggaan</div>
+<div class="word">cenare – tsje-naa-re – avondeten</div>
+<div class="word">dormire – dor-mie-re – slapen</div>
+
+<h3>Voorbeeldzinnen</h3>
+<div class="word">
+<b>Mi sveglio alle sette.</b>
+<div class="ipa">mie zve-ljo al-le set-te</div>
+<div class="translation">Ik word om zeven uur wakker.</div>
+</div>
+<div class="word">
+<b>Faccio colazione alle otto.</b>
+<div class="ipa">fat-tsjo ko-la-tsjo-ne al-le ot-to</div>
+<div class="translation">Ik ontbijt om acht uur.</div>
+</div>
+<div class="word">
+<b>Vado a dormire alle undici.</b>
+<div class="ipa">vaa-do aa dor-mie-re al-le oen-die-tsjie</div>
+<div class="translation">Ik ga om elf uur slapen.</div>
+</div>
+`,
+questions: [
+["Hoe vraag je 'Hoe laat is het?'",["Dove sei?","Che ora è?","Quanto costa?","Come stai?"],1,"Che ora è betekent hoe laat is het?"],
+["Wat betekent sono le due?",["Het is één uur","Het is twee uur","Het is drie uur","Het is vier uur"],1,"Sono le due betekent het is twee uur."],
+["Wat betekent mezzanotte?",["Middag","Middernacht","Ochtend","Avond"],1,"Mezzanotte betekent middernacht."],
+["Wat betekent svegliarsi?",["Slapen","Werken","Wakker worden","Lunchen"],2,"Svegliarsi betekent wakker worden."],
+["Hoe zeg je ontbijten?",["Cenare","Dormire","Fare colazione","Pranzare"],2,"Fare colazione betekent ontbijten."],
+["Wat betekent lavorare?",["Werken","Slapen","Eten","Opstaan"],0,"Lavorare betekent werken."],
+["Wat betekent cenare?",["Ontbijten","Lunchen","Avondeten","Wakker worden"],2,"Cenare betekent avondeten."],
+["Hoe zeg je 'Het is één uur'?",["Sono le due","È l'una","È mezzanotte","Sono le tre"],1,"È l'una betekent het is één uur."],
+["Wat betekent dormire?",["Wakker worden","Slapen","Werken","Teruggaan"],1,"Dormire betekent slapen."],
+["Wat betekent mi sveglio alle sette?",["Ik slaap om zeven uur","Ik word om zeven uur wakker","Ik werk om zeven uur","Ik ontbijt om zeven uur"],1,"Mi sveglio alle sette betekent ik word om zeven uur wakker."]
+],
+translations: [
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Hoe laat is het?",answer:"Che ora è?"},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Sono le due.",answer:"Het is twee uur."},
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Ik ontbijt om acht uur.",answer:"Faccio colazione alle otto."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Vado a dormire alle undici.",answer:"Ik ga om elf uur slapen."}
+]
+},
+
+{
+title: "Voorzetsels",
+topic: "Plaats en richting aangeven",
+content: `
+<h3>Veelgebruikte voorzetsels</h3>
+<div class="word">a – aa – naar, in, op</div>
+<div class="word">in – in – in, naar</div>
+<div class="word">di – die – van</div>
+<div class="word">da – daa – van, bij</div>
+<div class="word">con – kon – met</div>
+<div class="word">per – per – voor, om</div>
+<div class="word">su – soe – op</div>
+<div class="word">sotto – sot-to – onder</div>
+<div class="word">davanti a – da-van-tie aa – voor</div>
+<div class="word">dietro – dje-tro – achter</div>
+<div class="word">vicino a – vie-tsjie-no aa – dichtbij</div>
+<div class="word">lontano da – lon-taa-no daa – ver van</div>
+
+<h3>Voorbeelden</h3>
+<div class="word">
+<b>Il libro è sul tavolo.</b>
+<div class="ipa">il lie-bro è soel taa-vo-lo</div>
+<div class="translation">Het boek ligt op de tafel.</div>
+</div>
+<div class="word">
+<b>La macchina è davanti alla casa.</b>
+<div class="ipa">la mak-kie-na è da-van-tie al-la kaa-za</div>
+<div class="translation">De auto staat voor het huis.</div>
+</div>
+<div class="word">
+<b>Vado in Italia.</b>
+<div class="ipa">vaa-do in ie-taa-lja</div>
+<div class="translation">Ik ga naar Italië.</div>
+</div>
+
+<h3>Let op</h3>
+<p>In het Italiaans veranderen sommige voorzetsels wanneer ze gecombineerd worden met een lidwoord. Bijvoorbeeld: a + il wordt al en di + il wordt del.</p>
+`,
+questions: [
+["Wat betekent con?",["Zonder","Met","Onder","Achter"],1,"Con betekent met."],
+["Wat betekent sotto?",["Boven","Naast","Onder","Voor"],2,"Sotto betekent onder."],
+["Hoe zeg je 'dichtbij'?",["Lontano","Dietro","Vicino","Davanti"],2,"Vicino betekent dichtbij."],
+["Wat betekent di?",["Van","Naar","Met","Voor"],0,"Di betekent van."],
+["Wat betekent davanti a?",["Achter","Voor","Onder","Ver van"],1,"Davanti a betekent voor."],
+["Hoe zeg je 'achter'?",["Davanti","Sotto","Dietro","Vicino"],2,"Dietro betekent achter."],
+["Wat betekent per?",["Met","Voor of om","Van","Onder"],1,"Per kan voor of om betekenen."],
+["Wat betekent vado in Italia?",["Ik woon in Italië","Ik ga naar Italië","Ik kom uit Italië","Ik werk in Italië"],1,"Vado in Italia betekent ik ga naar Italië."],
+["Wat betekent sul tavolo?",["Onder de tafel","Op de tafel","Naast de tafel","Achter de tafel"],1,"Sul tavolo betekent op de tafel."],
+["Wat wordt a + il?",["del","al","nel","sul"],1,"A + il wordt al."]
+],
+translations: [
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Ik ga naar Italië.",answer:"Vado in Italia."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Il libro è sul tavolo.",answer:"Het boek ligt op de tafel."},
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Met mijn familie.",answer:"Con la mia famiglia."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: La macchina è davanti alla casa.",answer:"De auto staat voor het huis."}
+]
+},
+
+{
+title: "Winkelen",
+topic: "Prijzen, kleding en betalen",
+content: `
+<h3>In de winkel</h3>
+<div class="word">il negozio – il ne-got-tsjo – de winkel</div>
+<div class="word">il prezzo – il pret-tso – de prijs</div>
+<div class="word">i soldi – ie sol-die – het geld</div>
+<div class="word">la carta – la kar-ta – de kaart</div>
+<div class="word">i contanti – ie kon-tan-tie – contant geld</div>
+<div class="word">comprare – kom-praa-re – kopen</div>
+<div class="word">pagare – pa-gaa-re – betalen</div>
+<div class="word">costare – kos-taa-re – kosten</div>
+
+<h3>Kleding</h3>
+<div class="word">la maglietta – la mal-jet-ta – het T-shirt</div>
+<div class="word">i pantaloni – ie pan-ta-lo-nie – de broek</div>
+<div class="word">le scarpe – le skar-pe – de schoenen</div>
+<div class="word">la giacca – la djak-ka – de jas</div>
+<div class="word">la taglia – la tal-ja – de maat</div>
+
+<h3>Handige zinnen</h3>
+<div class="word">
+<b>Quanto costa?</b>
+<div class="ipa">kwan-to kos-ta</div>
+<div class="translation">Hoeveel kost het?</div>
+</div>
+<div class="word">
+<b>Posso pagare con la carta?</b>
+<div class="ipa">pos-so pa-gaa-re kon la kar-ta</div>
+<div class="translation">Kan ik met de kaart betalen?</div>
+</div>
+<div class="word">
+<b>Avete una taglia più grande?</b>
+<div class="ipa">a-vè-te oe-na tal-ja pjoe gran-de</div>
+<div class="translation">Heeft u een grotere maat?</div>
+</div>
+<div class="word">
+<b>Vorrei comprare questa maglietta.</b>
+<div class="ipa">vor-rèj kom-praa-re kwes-ta mal-jet-ta</div>
+<div class="translation">Ik zou dit T-shirt willen kopen.</div>
+</div>
+`,
+questions: [
+["Wat betekent il negozio?",["De prijs","De winkel","Het geld","De jas"],1,"Il negozio betekent de winkel."],
+["Hoe zeg je kopen?",["Pagare","Costare","Comprare","Vendere"],2,"Comprare betekent kopen."],
+["Wat betekent il prezzo?",["De prijs","De maat","De kaart","De broek"],0,"Il prezzo betekent de prijs."],
+["Wat betekent le scarpe?",["De schoenen","De jas","Het T-shirt","De broek"],0,"Le scarpe betekent de schoenen."],
+["Hoe vraag je 'Hoeveel kost het?'",["Quanto costa?","Dove vai?","Che ora è?","Come stai?"],0,"Quanto costa betekent hoeveel kost het?"],
+["Wat betekent pagare?",["Kopen","Betalen","Passen","Verkopen"],1,"Pagare betekent betalen."],
+["Wat betekent la taglia?",["De kleur","De maat","De prijs","De winkel"],1,"La taglia betekent de maat."],
+["Hoe zeg je 'de jas'?",["La giacca","La carta","La maglietta","La scarpa"],0,"La giacca betekent de jas."],
+["Wat betekent i contanti?",["De bankpas","Contant geld","De schoenen","De korting"],1,"I contanti betekent contant geld."],
+["Wat betekent posso pagare con la carta?",["Kan ik met de kaart betalen?","Hoeveel kost de kaart?","Ik wil een kaart kopen.","Waar is de winkel?"],0,"Posso pagare con la carta betekent kan ik met de kaart betalen?"]
+],
+translations: [
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Hoeveel kost het?",answer:"Quanto costa?"},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Posso pagare con la carta?",answer:"Kan ik met de kaart betalen?"},
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Ik wil dit T-shirt kopen.",answer:"Vorrei comprare questa maglietta."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Avete una taglia più grande?",answer:"Heeft u een grotere maat?"}
+]
+},
+
+{
+title: "Kunnen, willen en moeten",
+topic: "Potere, volere en dovere",
+content: `
+<h3>Potere – kunnen of mogen</h3>
+<div class="word">io posso – ie-o pos-so – ik kan</div>
+<div class="word">tu puoi – toe pwoj – jij kunt</div>
+<div class="word">lui/lei può – loe-ie/lèj pwo – hij/zij kan</div>
+<div class="word">noi possiamo – noj pos-sjaa-mo – wij kunnen</div>
+<div class="word">voi potete – voj po-tè-te – jullie kunnen</div>
+<div class="word">loro possono – lo-ro pos-so-no – zij kunnen</div>
+
+<h3>Volere – willen</h3>
+<div class="word">io voglio – ie-o vol-jo – ik wil</div>
+<div class="word">tu vuoi – toe vwoj – jij wilt</div>
+<div class="word">lui/lei vuole – loe-ie/lèj vwo-le – hij/zij wil</div>
+<div class="word">noi vogliamo – noj vol-jaa-mo – wij willen</div>
+
+<h3>Dovere – moeten</h3>
+<div class="word">io devo – ie-o dè-vo – ik moet</div>
+<div class="word">tu devi – toe dè-vie – jij moet</div>
+<div class="word">lui/lei deve – loe-ie/lèj dè-ve – hij/zij moet</div>
+<div class="word">noi dobbiamo – noj dob-bjaa-mo – wij moeten</div>
+
+<h3>Voorbeelden</h3>
+<div class="word">
+<b>Posso entrare?</b>
+<div class="ipa">pos-so en-traa-re</div>
+<div class="translation">Mag ik binnenkomen?</div>
+</div>
+<div class="word">
+<b>Voglio imparare l'italiano.</b>
+<div class="ipa">vol-jo im-pa-raa-re lie-ta-ljaa-no</div>
+<div class="translation">Ik wil Italiaans leren.</div>
+</div>
+<div class="word">
+<b>Devo lavorare domani.</b>
+<div class="ipa">dè-vo la-vo-raa-re do-maa-nie</div>
+<div class="translation">Ik moet morgen werken.</div>
+</div>
+
+<p>Deze werkwoorden worden gevolgd door een ander werkwoord in de infinitief, bijvoorbeeld: posso mangiare (ik kan eten).</p>
+`,
+questions: [
+["Wat betekent potere?",["Willen","Moeten","Kunnen of mogen","Gaan"],2,"Potere betekent kunnen of mogen."],
+["Hoe zeg je 'ik wil'?",["Io posso","Io voglio","Io devo","Io vado"],1,"Io voglio betekent ik wil."],
+["Wat betekent devo?",["Ik kan","Ik wil","Ik moet","Ik ga"],2,"Devo betekent ik moet."],
+["Hoe zeg je 'jij kunt'?",["Tu vuoi","Tu puoi","Tu devi","Tu vai"],1,"Tu puoi betekent jij kunt."],
+["Wat betekent vogliamo?",["Wij kunnen","Wij willen","Wij moeten","Wij gaan"],1,"Vogliamo betekent wij willen."],
+["Hoe zeg je 'wij moeten'?",["Noi possiamo","Noi vogliamo","Noi dobbiamo","Noi andiamo"],2,"Noi dobbiamo betekent wij moeten."],
+["Wat betekent posso entrare?",["Mag ik binnenkomen?","Ik wil weggaan.","Ik moet werken.","Ik kan niet eten."],0,"Posso entrare betekent mag ik binnenkomen?"],
+["Wat betekent vuoi?",["Jij kunt","Jij wilt","Jij moet","Jij gaat"],1,"Vuoi betekent jij wilt."],
+["Wat betekent devo lavorare?",["Ik wil werken","Ik kan werken","Ik moet werken","Ik werk niet"],2,"Devo lavorare betekent ik moet werken."],
+["Hoe zeg je 'ik kan'?",["Io voglio","Io devo","Io posso","Io sono"],2,"Io posso betekent ik kan."]
+],
+translations: [
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Ik wil Italiaans leren.",answer:"Voglio imparare l'italiano."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Devo lavorare domani.",answer:"Ik moet morgen werken."},
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Mag ik binnenkomen?",answer:"Posso entrare?"},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Noi dobbiamo lavorare.",answer:"Wij moeten werken."}
+]
+},
+
+{
+title: "De weg vragen en aanwijzingen geven",
+topic: "De weg vinden in Italië",
+content: `
+<h3>Belangrijke plaatsen</h3>
+<div class="word">la strada – la straat-da – de straat</div>
+<div class="word">la piazza – la pjat-tsa – het plein</div>
+<div class="word">la stazione – la sta-tsjo-ne – het station</div>
+<div class="word">l'aeroporto – la-e-ro-por-to – het vliegveld</div>
+<div class="word">la farmacia – la far-maa-tsjie-a – de apotheek</div>
+<div class="word">l'ospedale – los-pe-daa-le – het ziekenhuis</div>
+<div class="word">il centro – il tsjen-tro – het centrum</div>
+<div class="word">il supermercato – il soe-per-mer-kaa-to – de supermarkt</div>
+
+<h3>Richtingen</h3>
+<div class="word">a destra – aa des-tra – naar rechts</div>
+<div class="word">a sinistra – aa sie-nies-tra – naar links</div>
+<div class="word">dritto – driet-to – rechtdoor</div>
+<div class="word">vicino – vie-tsjie-no – dichtbij</div>
+<div class="word">lontano – lon-taa-no – ver weg</div>
+<div class="word">qui – kwie – hier</div>
+<div class="word">lì – lie – daar</div>
+
+<h3>Handige vragen en antwoorden</h3>
+<div class="word">
+<b>Dov'è la stazione?</b>
+<div class="ipa">do-vè la sta-tsjo-ne</div>
+<div class="translation">Waar is het station?</div>
+</div>
+<div class="word">
+<b>Vai sempre dritto.</b>
+<div class="ipa">vaai sem-pre driet-to</div>
+<div class="translation">Ga steeds rechtdoor.</div>
+</div>
+<div class="word">
+<b>Gira a destra.</b>
+<div class="ipa">djie-ra aa des-tra</div>
+<div class="translation">Sla rechtsaf.</div>
+</div>
+<div class="word">
+<b>È vicino al centro.</b>
+<div class="ipa">è vie-tsjie-no al tsjen-tro</div>
+<div class="translation">Het is dichtbij het centrum.</div>
+</div>
+`,
+questions: [
+["Wat betekent a destra?",["Naar links","Naar rechts","Rechtdoor","Achteruit"],1,"A destra betekent naar rechts."],
+["Hoe zeg je 'het station'?",["La piazza","La strada","La stazione","Il centro"],2,"La stazione betekent het station."],
+["Wat betekent dritto?",["Links","Rechts","Rechtdoor","Dichtbij"],2,"Dritto betekent rechtdoor."],
+["Hoe vraag je 'Waar is het station?'",["Dov'è la stazione?","Quanto costa?","Che ora è?","Come ti chiami?"],0,"Dov'è la stazione betekent waar is het station?"],
+["Wat betekent a sinistra?",["Naar rechts","Naar links","Rechtdoor","Ver weg"],1,"A sinistra betekent naar links."],
+["Wat betekent vicino?",["Ver weg","Dichtbij","Daar","Hier"],1,"Vicino betekent dichtbij."],
+["Hoe zeg je 'het ziekenhuis'?",["L'ospedale","La farmacia","L'aeroporto","Il supermercato"],0,"L'ospedale betekent het ziekenhuis."],
+["Wat betekent gira a destra?",["Sla linksaf","Ga rechtdoor","Sla rechtsaf","Stop hier"],2,"Gira a destra betekent sla rechtsaf."],
+["Wat betekent il centro?",["Het station","Het centrum","Het plein","De straat"],1,"Il centro betekent het centrum."],
+["Wat betekent qui?",["Daar","Hier","Ver weg","Dichtbij"],1,"Qui betekent hier."]
+],
+translations: [
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Waar is het station?",answer:"Dov'è la stazione?"},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Gira a destra.",answer:"Sla rechtsaf."},
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Ga rechtdoor.",answer:"Vai dritto."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: È vicino al centro.",answer:"Het is dichtbij het centrum."}
+]
+},
+
+{
+title: "Reizen, hotels en vervoer",
+topic: "Op reis in Italië",
+content: `
+<h3>Vervoer</h3>
+<div class="word">il treno – il tree-no – de trein</div>
+<div class="word">l'autobus – laa-oe-to-boes – de bus</div>
+<div class="word">la macchina – la mak-kie-na – de auto</div>
+<div class="word">la bicicletta – la bie-tsjie-klet-ta – de fiets</div>
+<div class="word">l'aereo – la-e-re-o – het vliegtuig</div>
+<div class="word">il biglietto – il bil-jet-to – het kaartje</div>
+<div class="word">la fermata – la fer-maa-ta – de halte</div>
+<div class="word">la partenza – la par-ten-tsa – het vertrek</div>
+<div class="word">l'arrivo – lar-rie-vo – de aankomst</div>
+
+<h3>In het hotel</h3>
+<div class="word">l'albergo – lal-ber-go – het hotel</div>
+<div class="word">la camera – la kaa-me-ra – de kamer</div>
+<div class="word">la prenotazione – la pre-no-ta-tsjo-ne – de reservering</div>
+<div class="word">la chiave – la kjaa-ve – de sleutel</div>
+<div class="word">il bagno – il ban-jo – de badkamer</div>
+<div class="word">la colazione – la ko-la-tsjo-ne – het ontbijt</div>
+
+<h3>Handige zinnen</h3>
+<div class="word">
+<b>Ho una prenotazione.</b>
+<div class="ipa">oo oe-na pre-no-ta-tsjo-ne</div>
+<div class="translation">Ik heb een reservering.</div>
+</div>
+<div class="word">
+<b>A che ora parte il treno?</b>
+<div class="ipa">aa kee o-ra par-te il tree-no</div>
+<div class="translation">Hoe laat vertrekt de trein?</div>
+</div>
+<div class="word">
+<b>Vorrei una camera per due notti.</b>
+<div class="ipa">vor-rèj oe-na kaa-me-ra per doe-e not-tie</div>
+<div class="translation">Ik wil graag een kamer voor twee nachten.</div>
+</div>
+`,
+questions: [
+["Wat betekent il treno?",["De bus","De trein","Het vliegtuig","De auto"],1,"Il treno betekent de trein."],
+["Hoe zeg je 'het hotel'?",["L'albergo","La camera","La fermata","Il bagno"],0,"L'albergo betekent het hotel."],
+["Wat betekent il biglietto?",["De sleutel","Het kaartje","De kamer","De reservering"],1,"Il biglietto betekent het kaartje."],
+["Wat betekent la camera?",["De badkamer","De kamer","Het ontbijt","De halte"],1,"La camera betekent de kamer."],
+["Hoe zeg je 'Ik heb een reservering'?",["Ho una prenotazione","Voglio una camera","Sono in albergo","Ho un biglietto"],0,"Ho una prenotazione betekent ik heb een reservering."],
+["Wat betekent la partenza?",["Aankomst","Vertrek","Reservering","Ontbijt"],1,"La partenza betekent vertrek."],
+["Wat betekent la chiave?",["De sleutel","De kamer","Het kaartje","De badkamer"],0,"La chiave betekent de sleutel."],
+["Hoe zeg je 'het vliegtuig'?",["Il treno","L'autobus","L'aereo","La macchina"],2,"L'aereo betekent het vliegtuig."],
+["Wat betekent la colazione?",["Het avondeten","De lunch","Het ontbijt","De rekening"],2,"La colazione betekent het ontbijt."],
+["Wat betekent a che ora parte il treno?",["Waar gaat de trein heen?","Hoe laat vertrekt de trein?","Hoe duur is de trein?","Waar is het station?"],1,"A che ora parte il treno betekent hoe laat vertrekt de trein?"]
+],
+translations: [
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Ik heb een reservering.",answer:"Ho una prenotazione."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Vorrei una camera per due notti.",answer:"Ik wil graag een kamer voor twee nachten."},
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Hoe laat vertrekt de trein?",answer:"A che ora parte il treno?"},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Ho un biglietto.",answer:"Ik heb een kaartje."}
+]
+},
+
+{
+title: "Het weer en de seizoenen",
+topic: "Over het weer praten",
+content: `
+<h3>Het weer</h3>
+<div class="word">il tempo – il tem-po – het weer</div>
+<div class="word">il sole – il so-le – de zon</div>
+<div class="word">la pioggia – la pjo-dja – de regen</div>
+<div class="word">la neve – la nè-ve – de sneeuw</div>
+<div class="word">il vento – il ven-to – de wind</div>
+<div class="word">la nuvola – la noe-vo-la – de wolk</div>
+<div class="word">caldo – kal-do – warm</div>
+<div class="word">freddo – fred-do – koud</div>
+<div class="word">bello – bel-lo – mooi</div>
+<div class="word">brutto – broet-to – slecht</div>
+<div class="word">piove – pjo-ve – het regent</div>
+<div class="word">nevica – nè-vie-ka – het sneeuwt</div>
+
+<h3>De seizoenen</h3>
+<div class="word">la primavera – la prie-ma-vè-ra – de lente</div>
+<div class="word">l'estate – les-taa-te – de zomer</div>
+<div class="word">l'autunno – lau-toen-no – de herfst</div>
+<div class="word">l'inverno – lien-ver-no – de winter</div>
+
+<h3>Voorbeeldzinnen</h3>
+<div class="word">
+<b>Che tempo fa oggi?</b>
+<div class="ipa">kee tem-po fa od-djie</div>
+<div class="translation">Wat voor weer is het vandaag?</div>
+</div>
+<div class="word">
+<b>Oggi fa caldo e c'è il sole.</b>
+<div class="ipa">od-djie fa kal-do è tsjè il so-le</div>
+<div class="translation">Vandaag is het warm en schijnt de zon.</div>
+</div>
+<div class="word">
+<b>In inverno fa freddo.</b>
+<div class="ipa">in in-ver-no fa fred-do</div>
+<div class="translation">In de winter is het koud.</div>
+</div>
+`,
+questions: [
+["Wat betekent il sole?",["De regen","De zon","De sneeuw","De wind"],1,"Il sole betekent de zon."],
+["Hoe zeg je 'de winter'?",["L'estate","La primavera","L'inverno","L'autunno"],2,"L'inverno betekent de winter."],
+["Wat betekent piove?",["Het sneeuwt","Het waait","Het regent","Het is warm"],2,"Piove betekent het regent."],
+["Wat betekent caldo?",["Koud","Warm","Mooi","Slecht"],1,"Caldo betekent warm."],
+["Hoe zeg je 'de lente'?",["La primavera","L'estate","L'autunno","L'inverno"],0,"La primavera betekent de lente."],
+["Wat betekent la neve?",["De wolk","De regen","De sneeuw","De zon"],2,"La neve betekent de sneeuw."],
+["Wat betekent freddo?",["Warm","Koud","Zonnig","Winderig"],1,"Freddo betekent koud."],
+["Hoe vraag je 'Wat voor weer is het vandaag?'",["Che tempo fa oggi?","Che ora è?","Dove vai oggi?","Quanto costa?"],0,"Che tempo fa oggi betekent wat voor weer is het vandaag?"],
+["Wat betekent l'estate?",["De winter","De zomer","De herfst","De lente"],1,"L'estate betekent de zomer."],
+["Wat betekent nevica?",["Het regent","Het sneeuwt","De zon schijnt","Het waait"],1,"Nevica betekent het sneeuwt."]
+],
+translations: [
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Vandaag is het warm.",answer:"Oggi fa caldo."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: In inverno fa freddo.",answer:"In de winter is het koud."},
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Het regent.",answer:"Piove."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: C'è il sole.",answer:"De zon schijnt."}
+]
+},
+
+{
+title: "Een langer gesprek voeren",
+topic: "Een gesprek in het dagelijks leven",
+content: `
+<h3>Een gesprek beginnen</h3>
+<div class="word">Ciao! – tsjau – Hoi!</div>
+<div class="word">Come stai? – ko-me staai – Hoe gaat het?</div>
+<div class="word">Sto bene – sto bè-ne – Het gaat goed</div>
+<div class="word">Così così – ko-zie ko-zie – Zozo</div>
+<div class="word">E tu? – è toe – En jij?</div>
+<div class="word">Che cosa fai? – kee ko-za faai – Wat doe je?</div>
+<div class="word">Dove abiti? – do-ve aa-bie-tie – Waar woon je?</div>
+<div class="word">Di dove sei? – die do-ve sèj – Waar kom je vandaan?</div>
+
+<h3>Een gesprek voortzetten</h3>
+<div class="word">Perché? – per-kè – Waarom?</div>
+<div class="word">Davvero? – da-vè-ro – Echt waar?</div>
+<div class="word">Interessante – in-te-res-san-te – Interessant</div>
+<div class="word">Sono d'accordo – so-no dak-kor-do – Ik ben het ermee eens</div>
+<div class="word">Non lo so – non lo so – Ik weet het niet</div>
+<div class="word">Penso di sì – pen-so die sie – Ik denk van wel</div>
+<div class="word">Penso di no – pen-so die no – Ik denk van niet</div>
+
+<h3>Voorbeeldgesprek</h3>
+<div class="word">
+<b>A: Ciao! Come stai?</b>
+<div class="translation">Hoi! Hoe gaat het?</div>
+</div>
+<div class="word">
+<b>B: Sto bene, grazie. E tu?</b>
+<div class="translation">Het gaat goed, bedankt. En met jou?</div>
+</div>
+<div class="word">
+<b>A: Bene! Dove abiti?</b>
+<div class="translation">Goed! Waar woon je?</div>
+</div>
+<div class="word">
+<b>B: Abito in Olanda. E tu?</b>
+<div class="translation">Ik woon in Nederland. En jij?</div>
+</div>
+<div class="word">
+<b>A: Abito in Italia.</b>
+<div class="translation">Ik woon in Italië.</div>
+</div>
+`,
+questions: [
+["Wat betekent come stai?",["Waar woon je?","Hoe gaat het?","Wat doe je?","Waar kom je vandaan?"],1,"Come stai betekent hoe gaat het?"],
+["Hoe zeg je 'Het gaat goed'?",["Sto bene","Così così","Non lo so","E tu"],0,"Sto bene betekent het gaat goed."],
+["Wat betekent dove abiti?",["Waar woon je?","Waar werk je?","Wat doe je?","Hoe heet je?"],0,"Dove abiti betekent waar woon je?"],
+["Wat betekent davvero?",["Misschien","Echt waar?","Waarom?","Bedankt"],1,"Davvero betekent echt waar?"],
+["Hoe zeg je 'Ik weet het niet'?",["Penso di sì","Sono d'accordo","Non lo so","Sto bene"],2,"Non lo so betekent ik weet het niet."],
+["Wat betekent perché?",["Wanneer?","Waarom?","Waar?","Wie?"],1,"Perché betekent waarom."],
+["Wat betekent sono d'accordo?",["Ik weet het niet","Ik ben het ermee eens","Ik denk van niet","Het gaat goed"],1,"Sono d'accordo betekent ik ben het ermee eens."],
+["Hoe zeg je 'En jij?'",["E tu?","E lui?","Perché?","Davvero?"],0,"E tu betekent en jij?"],
+["Wat betekent penso di sì?",["Ik denk van niet","Ik denk van wel","Ik weet het niet","Ik ben het eens"],1,"Penso di sì betekent ik denk van wel."],
+["Wat betekent abito in Olanda?",["Ik werk in Nederland","Ik woon in Nederland","Ik kom uit Nederland","Ik reis naar Nederland"],1,"Abito in Olanda betekent ik woon in Nederland."]
+],
+translations: [
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Hoe gaat het?",answer:"Come stai?"},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Non lo so.",answer:"Ik weet het niet."},
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Ik woon in Nederland.",answer:"Abito in Olanda."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Sono d'accordo.",answer:"Ik ben het ermee eens."}
+]
+},
+
+{
+title: "De verleden tijd – Passato prossimo",
+topic: "Vertellen wat je hebt gedaan",
+content: `
+<h3>Wat is de passato prossimo?</h3>
+<p>Met de passato prossimo vertel je over iets dat in het verleden is gebeurd. In het Nederlands lijkt dit vaak op 'ik heb gegeten' of 'ik ben gegaan'.</p>
+
+<h3>De basis</h3>
+<p>Je gebruikt meestal een vorm van <b>avere</b> of <b>essere</b>, gevolgd door het voltooid deelwoord.</p>
+
+<div class="word">ho mangiato – oo man-dja-to – ik heb gegeten</div>
+<div class="word">hai bevuto – ai be-voe-to – jij hebt gedronken</div>
+<div class="word">ha lavorato – aa la-vo-raa-to – hij/zij heeft gewerkt</div>
+<div class="word">abbiamo parlato – ab-bjaa-mo par-laa-to – wij hebben gesproken</div>
+
+<h3>Voltooide deelwoorden</h3>
+<p>Veel regelmatige werkwoorden volgen een herkenbaar patroon:</p>
+<div class="word">-are wordt -ato: parlare → parlato</div>
+<div class="word">-ere wordt -uto: credere → creduto</div>
+<div class="word">-ire wordt -ito: dormire → dormito</div>
+
+<h3>Met essere</h3>
+<p>Bij verschillende werkwoorden die beweging of verandering aangeven, gebruik je essere. Het voltooid deelwoord past zich dan aan het onderwerp aan.</p>
+<div class="word">sono andato – so-no an-daa-to – ik ben gegaan (man)</div>
+<div class="word">sono andata – so-no an-daa-ta – ik ben gegaan (vrouw)</div>
+<div class="word">siamo arrivati – sjaa-mo ar-rie-vaa-tie – wij zijn aangekomen</div>
+
+<h3>Voorbeeldzinnen</h3>
+<div class="word">
+<b>Ieri ho mangiato una pizza.</b>
+<div class="ipa">jè-rie oo man-dja-to oe-na piet-sa</div>
+<div class="translation">Gisteren heb ik een pizza gegeten.</div>
+</div>
+<div class="word">
+<b>Sono andato a Roma.</b>
+<div class="ipa">so-no an-daa-to aa ro-ma</div>
+<div class="translation">Ik ben naar Rome gegaan.</div>
+</div>
+`,
+questions: [
+["Wat betekent ho mangiato?",["Ik eet","Ik heb gegeten","Ik ga eten","Ik wil eten"],1,"Ho mangiato betekent ik heb gegeten."],
+["Welke hulpwerkwoorden gebruik je meestal?",["Essere of avere","Andare of fare","Volere of potere","Alleen essere"],0,"De passato prossimo gebruikt meestal avere of essere."],
+["Hoe wordt parlare in de passato prossimo?",["parlato","parluto","parlito","parlare"],0,"Parlare wordt parlato."],
+["Wat betekent sono andato?",["Ik ga","Ik ben gegaan","Ik heb gegeten","Ik ben thuis"],1,"Sono andato betekent ik ben gegaan (mannelijke vorm)."],
+["Welk hulpwerkwoord staat in ho bevuto?",["Essere","Avere","Andare","Fare"],1,"Ho is een vorm van avere."],
+["Hoe wordt dormire als voltooid deelwoord?",["dormato","dormuto","dormito","dormire"],2,"Dormire wordt dormito."],
+["Wat betekent ieri?",["Morgen","Vandaag","Gisteren","Vanavond"],2,"Ieri betekent gisteren."],
+["Welke vorm gebruik je voor een vrouw die is gegaan?",["Sono andato","Sono andata","Ho andato","È andato"],1,"Sono andata is de vrouwelijke vorm."],
+["Wat betekent abbiamo parlato?",["Wij praten","Wij hebben gesproken","Wij gaan praten","Wij willen praten"],1,"Abbiamo parlato betekent wij hebben gesproken."],
+["Wat betekent ha lavorato?",["Hij/zij werkt","Hij/zij heeft gewerkt","Hij/zij gaat werken","Hij/zij wil werken"],1,"Ha lavorato betekent hij/zij heeft gewerkt."]
+],
+translations: [
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Ik heb gegeten.",answer:"Ho mangiato."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Ieri ho mangiato una pizza.",answer:"Gisteren heb ik een pizza gegeten."},
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Ik ben naar Rome gegaan (man).",answer:"Sono andato a Roma."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Abbiamo parlato.",answer:"Wij hebben gesproken."}
+]
+},
+
+{
+title: "Plannen maken en de toekomst",
+topic: "Vertellen wat je gaat doen",
+content: `
+<h3>De toekomst uitdrukken</h3>
+<p>In het Italiaans kun je de toekomst op twee manieren uitdrukken. In dagelijkse gesprekken gebruik je vaak het tegenwoordige tijd met een tijdsaanduiding. Je kunt ook de echte toekomende tijd gebruiken.</p>
+
+<h3>Handige tijdswoorden</h3>
+<div class="word">domani – do-maa-nie – morgen</div>
+<div class="word">la prossima settimana – la pros-sie-ma set-tie-maa-na – volgende week</div>
+<div class="word">il prossimo mese – il pros-sie-mo mè-ze – volgende maand</div>
+<div class="word">l'anno prossimo – lan-no pros-sie-mo – volgend jaar</div>
+<div class="word">stasera – sta-sè-ra – vanavond</div>
+<div class="word">presto – pres-to – binnenkort</div>
+
+<h3>De toekomende tijd</h3>
+<div class="word">parlerò – par-le-ro – ik zal spreken</div>
+<div class="word">mangerò – man-dje-ro – ik zal eten</div>
+<div class="word">dormirò – dor-mie-ro – ik zal slapen</div>
+<div class="word">andrò – an-dro – ik zal gaan</div>
+<div class="word">farò – fa-ro – ik zal doen/maken</div>
+<div class="word">sarò – sa-ro – ik zal zijn</div>
+<div class="word">avrò – a-vro – ik zal hebben</div>
+
+<h3>Voorbeeldzinnen</h3>
+<div class="word">
+<b>Domani vado al lavoro.</b>
+<div class="ipa">do-maa-nie vaa-do al la-vo-ro</div>
+<div class="translation">Morgen ga ik naar mijn werk.</div>
+</div>
+<div class="word">
+<b>La prossima settimana visiterò Roma.</b>
+<div class="ipa">la pros-sie-ma set-tie-maa-na vie-zie-te-ro ro-ma</div>
+<div class="translation">Volgende week zal ik Rome bezoeken.</div>
+</div>
+<div class="word">
+<b>Stasera mangerò una pizza.</b>
+<div class="ipa">sta-sè-ra man-dje-ro oe-na piet-sa</div>
+<div class="translation">Vanavond zal ik een pizza eten.</div>
+</div>
+`,
+questions: [
+["Wat betekent domani?",["Gisteren","Morgen","Vandaag","Volgend jaar"],1,"Domani betekent morgen."],
+["Wat betekent parlerò?",["Ik spreek","Ik heb gesproken","Ik zal spreken","Ik wil spreken"],2,"Parlerò betekent ik zal spreken."],
+["Hoe zeg je 'volgende week'?",["La prossima settimana","Il prossimo mese","L'anno prossimo","Stasera"],0,"La prossima settimana betekent volgende week."],
+["Wat betekent andrò?",["Ik ben gegaan","Ik zal gaan","Ik ga nu","Ik wil gaan"],1,"Andrò betekent ik zal gaan."],
+["Wat betekent stasera?",["Vanavond","Morgen","Volgende week","Gisteren"],0,"Stasera betekent vanavond."],
+["Hoe zeg je 'ik zal eten'?",["Mangerò","Parlerò","Dormirò","Sarò"],0,"Mangerò betekent ik zal eten."],
+["Wat betekent l'anno prossimo?",["Dit jaar","Volgend jaar","Volgende maand","Volgende week"],1,"L'anno prossimo betekent volgend jaar."],
+["Wat betekent sarò?",["Ik heb","Ik ben","Ik zal zijn","Ik zal gaan"],2,"Sarò betekent ik zal zijn."],
+["Wat betekent visiterò Roma?",["Ik heb Rome bezocht","Ik bezoek Rome nu","Ik zal Rome bezoeken","Ik woon in Rome"],2,"Visiterò Roma betekent ik zal Rome bezoeken."],
+["Wat betekent avrò?",["Ik zal hebben","Ik zal zijn","Ik zal eten","Ik zal spreken"],0,"Avrò betekent ik zal hebben."]
+],
+translations: [
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Morgen ga ik naar mijn werk.",answer:"Domani vado al lavoro."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Stasera mangerò una pizza.",answer:"Vanavond zal ik een pizza eten."},
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Ik zal Rome bezoeken.",answer:"Visiterò Roma."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: L'anno prossimo avrò una macchina.",answer:"Volgend jaar zal ik een auto hebben."}
+]
+},
+
+{
+title: "Vergelijken in het Italiaans",
+topic: "Groter, kleiner, beter en slechter",
+content: `
+<h3>Vergelijkingen maken</h3>
+<p>In het Italiaans gebruik je vaak <b>più ... di</b> voor 'meer ... dan' en <b>meno ... di</b> voor 'minder ... dan'.</p>
+
+<div class="word">più grande – pjoe gran-de – groter</div>
+<div class="word">più piccolo – pjoe pik-ko-lo – kleiner</div>
+<div class="word">più veloce – pjoe ve-lo-tsje – sneller</div>
+<div class="word">più lento – pjoe len-to – langzamer</div>
+<div class="word">più caro – pjoe kaa-ro – duurder</div>
+<div class="word">meno caro – mè-no kaa-ro – goedkoper</div>
+<div class="word">più bello – pjoe bel-lo – mooier</div>
+
+<h3>Goed en slecht vergelijken</h3>
+<div class="word">migliore – mil-jo-re – beter</div>
+<div class="word">peggiore – ped-djo-re – slechter</div>
+<div class="word">il migliore – il mil-jo-re – de beste</div>
+<div class="word">il peggiore – il ped-djo-re – de slechtste</div>
+
+<h3>Voorbeelden</h3>
+<div class="word">
+<b>Roma è più grande di Pisa.</b>
+<div class="ipa">ro-ma è pjoe gran-de die pie-za</div>
+<div class="translation">Rome is groter dan Pisa.</div>
+</div>
+<div class="word">
+<b>Questo ristorante è meno caro.</b>
+<div class="ipa">kwes-to rie-sto-ran-te è mè-no kaa-ro</div>
+<div class="translation">Dit restaurant is goedkoper.</div>
+</div>
+<div class="word">
+<b>Il treno è più veloce dell'autobus.</b>
+<div class="ipa">il tree-no è pjoe ve-lo-tsje del-lau-to-boes</div>
+<div class="translation">De trein is sneller dan de bus.</div>
+</div>
+
+<h3>Evenveel</h3>
+<p>Wil je zeggen dat twee dingen even groot of even duur zijn? Gebruik dan <b>così ... come</b> of <b>tanto ... quanto</b>.</p>
+<div class="word">
+<b>Marco è alto come Luca.</b>
+<div class="translation">Marco is even lang als Luca.</div>
+</div>
+`,
+questions: [
+["Wat betekent più grande?",["Kleiner","Groter","Langzamer","Goedkoper"],1,"Più grande betekent groter."],
+["Wat betekent migliore?",["Slechter","Duurder","Beter","Groter"],2,"Migliore betekent beter."],
+["Hoe zeg je 'goedkoper'?",["Più caro","Meno caro","Più grande","Peggiore"],1,"Meno caro betekent goedkoper."],
+["Wat betekent più veloce?",["Sneller","Langzamer","Mooier","Kleiner"],0,"Più veloce betekent sneller."],
+["Wat betekent peggiore?",["Beter","Slechter","Groter","Duurder"],1,"Peggiore betekent slechter."],
+["Hoe zeg je 'groter dan'?",["Meno grande di","Più grande di","Più piccolo","Così grande"],1,"Più grande di betekent groter dan."],
+["Wat betekent il migliore?",["De slechtste","De grootste","De beste","De duurste"],2,"Il migliore betekent de beste."],
+["Wat betekent più lento?",["Sneller","Langzamer","Groter","Beter"],1,"Più lento betekent langzamer."],
+["Wat betekent meno caro?",["Duurder","Goedkoper","Beter","Slechter"],1,"Meno caro betekent goedkoper."],
+["Wat betekent Roma è più grande di Pisa?",["Rome is kleiner dan Pisa","Rome is groter dan Pisa","Rome is even groot als Pisa","Pisa is groter dan Rome"],1,"Roma è più grande di Pisa betekent Rome is groter dan Pisa."]
+],
+translations: [
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Rome is groter dan Pisa.",answer:"Roma è più grande di Pisa."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Questo ristorante è meno caro.",answer:"Dit restaurant is goedkoper."},
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: De trein is sneller dan de bus.",answer:"Il treno è più veloce dell'autobus."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Marco è alto come Luca.",answer:"Marco is even lang als Luca."}
+]
+},
+
+{
+title: "Zelfstandig een gesprek voeren",
+topic: "Alles combineren in een gesprek",
+content: `
+<h3>Een gesprek beginnen</h3>
+<p>Je hebt inmiddels veel woorden en grammatica geleerd. In deze les gaan we verschillende onderwerpen combineren.</p>
+
+<div class="word">Mi chiamo... – mie kjaa-mo – Ik heet...</div>
+<div class="word">Sono olandese – so-no o-lan-dè-ze – Ik ben Nederlands</div>
+<div class="word">Abito a... – aa-bie-to aa – Ik woon in...</div>
+<div class="word">Lavoro come... – la-vo-ro ko-me – Ik werk als...</div>
+<div class="word">Mi piace... – mie pjaa-tsje – Ik vind ... leuk</div>
+<div class="word">Nel tempo libero – nel tem-po lie-be-ro – In mijn vrije tijd</div>
+<div class="word">Mi interessa... – mie in-te-res-sa – Ik ben geïnteresseerd in...</div>
+<div class="word">Vorrei imparare... – vor-rèj im-pa-raa-re – Ik zou graag ... willen leren</div>
+
+<h3>Een gesprek voeren</h3>
+<div class="word">
+<b>Mi chiamo Anna e sono olandese.</b>
+<div class="translation">Ik heet Anna en ik ben Nederlands.</div>
+</div>
+<div class="word">
+<b>Abito nei Paesi Bassi e lavoro in un ufficio.</b>
+<div class="translation">Ik woon in Nederland en werk op een kantoor.</div>
+</div>
+<div class="word">
+<b>Nel tempo libero mi piace viaggiare.</b>
+<div class="translation">In mijn vrije tijd reis ik graag.</div>
+</div>
+<div class="word">
+<b>Vorrei parlare italiano meglio.</b>
+<div class="translation">Ik zou beter Italiaans willen spreken.</div>
+</div>
+
+<h3>Een gesprek gaande houden</h3>
+<div class="word">Puoi ripetere? – pwoj rie-pè-te-re – Kun je dat herhalen?</div>
+<div class="word">Più lentamente, per favore – pjoe len-ta-men-te per fa-vo-re – Langzamer, alstublieft</div>
+<div class="word">Come si dice in italiano? – ko-me sie die-tsje in ie-ta-ljaa-no – Hoe zeg je dat in het Italiaans?</div>
+<div class="word">Non capisco – non ka-pies-ko – Ik begrijp het niet</div>
+<div class="word">Ho capito – oo ka-pie-to – Ik heb het begrepen</div>
+
+<h3>Jouw eigen verhaal</h3>
+<p>Probeer zelf een kort verhaal te maken waarin je vertelt wie je bent, waar je woont, wat je doet en wat je hobby's zijn. Gebruik de woorden uit deze les en de eerdere lessen.</p>
+`,
+questions: [
+["Wat betekent mi chiamo?",["Ik woon","Ik heet","Ik werk","Ik wil"],1,"Mi chiamo betekent ik heet."],
+["Hoe zeg je 'Ik ben Nederlands'?",["Sono italiano","Sono olandese","Abito in Italia","Mi chiamo"],1,"Sono olandese betekent ik ben Nederlands."],
+["Wat betekent mi piace?",["Ik wil","Ik heb","Ik vind leuk","Ik woon"],2,"Mi piace betekent ik vind leuk."],
+["Hoe vraag je 'Kun je dat herhalen?'",["Non capisco","Puoi ripetere?","Ho capito","Come stai?"],1,"Puoi ripetere betekent kun je dat herhalen?"],
+["Wat betekent nel tempo libero?",["Volgende week","In mijn vrije tijd","Gisteren","Op mijn werk"],1,"Nel tempo libero betekent in mijn vrije tijd."],
+["Wat betekent non capisco?",["Ik begrijp het niet","Ik heb het begrepen","Ik wil het leren","Ik weet het niet"],0,"Non capisco betekent ik begrijp het niet."],
+["Hoe zeg je 'Ik woon in Nederland'?",["Sono olandese","Abito nei Paesi Bassi","Lavoro in Italia","Mi piace l'Olanda"],1,"Abito nei Paesi Bassi betekent ik woon in Nederland."],
+["Wat betekent vorrei imparare?",["Ik heb geleerd","Ik zou graag willen leren","Ik kan leren","Ik moet leren"],1,"Vorrei imparare betekent ik zou graag willen leren."],
+["Hoe vraag je 'Hoe zeg je dat in het Italiaans?'",["Come stai?","Quanto costa?","Come si dice in italiano?","Dove abiti?"],2,"Come si dice in italiano betekent hoe zeg je dat in het Italiaans?"],
+["Wat betekent ho capito?",["Ik begrijp het niet","Ik heb het begrepen","Ik wil het herhalen","Ik ben het vergeten"],1,"Ho capito betekent ik heb het begrepen."]
+],
+translations: [
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Ik heet Anna en ik ben Nederlands.",answer:"Mi chiamo Anna e sono olandese."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Nel tempo libero mi piace viaggiare.",answer:"In mijn vrije tijd reis ik graag."},
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Kun je dat herhalen?",answer:"Puoi ripetere?"},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Vorrei parlare italiano meglio.",answer:"Ik zou beter Italiaans willen spreken."}
+]
+},
+
+{
+title: "Eindtoets – Italiaans beginner",
+topic: "Test wat je hebt geleerd",
+content: `
+<h3>Gefeliciteerd, je bent bij de eindtoets!</h3>
+<p>Je hebt de 25 lessen doorlopen. In deze laatste les testen we wat je hebt geleerd.</p>
+
+<h3>Wat wordt getest?</h3>
+<ul>
+<li>Getallen, dagen en maanden</li>
+<li>Jezelf voorstellen en werkwoorden</li>
+<li>Lidwoorden en meervoud</li>
+<li>Vragen stellen en ontkennen</li>
+<li>Familie, eten en dagelijkse routines</li>
+<li>Winkelen, reizen en de weg vragen</li>
+<li>Verleden tijd en toekomst</li>
+<li>Vergelijkingen en gesprekken voeren</li>
+</ul>
+
+<h3>Tips voor de eindtoets</h3>
+<p>Lees iedere vraag rustig. Let op de betekenis van de hele zin en niet alleen op losse woorden.</p>
+<p>Je moet minimaal 80% van de vragen goed beantwoorden om de eindtoets te halen.</p>
+<p>Veel succes! Buona fortuna!</p>
+`,
+questions: [
+["Wat betekent buongiorno?",["Goedenavond","Goedemorgen","Tot ziens","Bedankt"],1,"Buongiorno betekent goedemorgen."],
+["Hoe zeg je 'Ik ben Nederlands'?",["Ho olandese","Sono olandese","Vado olandese","Mi olandese"],1,"Sono olandese betekent ik ben Nederlands."],
+["Wat betekent quanto costa?",["Hoe laat is het?","Waar woon je?","Hoeveel kost het?","Wat wil je?"],2,"Quanto costa betekent hoeveel kost het?"],
+["Wat is de juiste vorm van 'ik heb'?",["Io sono","Io ho","Io vado","Io faccio"],1,"Io ho betekent ik heb."],
+["Wat betekent la famiglia?",["De vriend","De familie","De dochter","De moeder"],1,"La famiglia betekent de familie."],
+["Hoe zeg je 'Ik heb gegeten'?",["Sono mangiato","Ho mangiato","Mangio","Voglio mangiare"],1,"Ho mangiato betekent ik heb gegeten."],
+["Wat betekent domani?",["Gisteren","Vandaag","Morgen","Volgende maand"],2,"Domani betekent morgen."],
+["Hoe zeg je 'naar rechts'?",["A sinistra","A destra","Dritto","Dietro"],1,"A destra betekent naar rechts."],
+["Wat betekent vorrei?",["Ik zou graag willen","Ik moet","Ik kan","Ik ben"],0,"Vorrei betekent ik zou graag willen."],
+["Wat betekent non capisco?",["Ik begrijp het niet","Ik heb het begrepen","Ik weet het","Ik wil het leren"],0,"Non capisco betekent ik begrijp het niet."]
+],
+translations: [
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Ik zou graag een pizza willen.",answer:"Vorrei una pizza."},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Sono andato a Roma.",answer:"Ik ben naar Rome gegaan."},
+{direction:"Nederlands → Italiaans",prompt:"Vertaal: Waar is het station?",answer:"Dov'è la stazione?"},
+{direction:"Italiaans → Nederlands",prompt:"Vertaal: Domani vado al lavoro.",answer:"Morgen ga ik naar mijn werk."}
+]
+}
+];
+
+// ========================================
+// INSTELLINGEN EN VOORTGANG
+// ========================================
+
+const PASS_PERCENT = 80;
+const STORAGE_KEY = "italiano26Done_v2";
+
+let currentLesson = 0;
+let currentQuestion = 0;
+let correctAnswers = 0;
+let lessonQuestions = [];
+let quizFinished = false;
+let completedLessons = [];
+let courseScrollPosition = 0;
+
+function loadProgress() {
+    try {
+        let saved = localStorage.getItem(STORAGE_KEY);
+
+        // Oude voortgang proberen over te nemen
+        if (!saved) {
+            saved = localStorage.getItem("italiano25Done_v3") ||
+                    localStorage.getItem("italiano25Done");
+        }
+
+        if (saved) {
+            const parsed = JSON.parse(saved);
+
+            if (Array.isArray(parsed)) {
+                completedLessons = parsed.filter(
+                    index => Number.isInteger(index) &&
+                    index >= 0 &&
+                    index < lessons.length
+                );
+            }
+        }
+    } catch (error) {
+        completedLessons = [];
+    }
+
+    completedLessons = [...new Set(completedLessons)]
+        .sort((a, b) => a - b);
+}
+
+function saveProgress() {
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(completedLessons)
+    );
+}
+
+function isUnlocked(index) {
+    if (index === 0) return true;
+
+    return completedLessons.includes(index - 1);
+}
+
+
+// ========================================
+// PAGINA'S WISSELEN
+// ========================================
+
+function showPage(page) {
+    const pages = ["home", "course", "progress", "lessonPage"];
+
+    if (page === "course") {
+        courseScrollPosition = window.scrollY;
+    }
+
+    pages.forEach(id => {
+        const element = document.getElementById(id);
+        if (element) {
+            element.classList.toggle("hidden", id !== page);
+        }
+    });
+
+    if (page === "progress") {
+        renderProgress();
+    }
+
+    if (page === "course") {
+        renderLessons();
+
+        requestAnimationFrame(() => {
+            window.scrollTo(0, courseScrollPosition);
+        });
+    } else {
+        window.scrollTo(0, 0);
+    }
+}
+
+function backToCourse() {
+    showPage("course");
+}
+
+function backToHome() {
+    showPage("home");
+}
+
+
+// ========================================
+// LESSENOVERZICHT
+// ========================================
+
+function renderLessons() {
+    const list = document.getElementById("lessonList");
+    if (!list) return;
+
+    list.innerHTML = "";
+
+    lessons.forEach((lesson, index) => {
+        const unlocked = isUnlocked(index);
+        const completed = completedLessons.includes(index);
+
+        const item = document.createElement("div");
+        item.className = "lesson-item";
+
+        if (!unlocked) {
+            item.classList.add("locked");
+        }
+
+        const information = document.createElement("div");
+
+        const title = document.createElement("h3");
+        title.textContent =
+            (completed ? "✅ " : unlocked ? "📖 " : "🔒 ") +
+            "Les " + (index + 1) + ": " + lesson.title;
+
+        const topic = document.createElement("p");
+        topic.textContent = lesson.topic || "";
+
+        information.appendChild(title);
+        information.appendChild(topic);
+
+        const button = document.createElement("button");
+
+        if (completed) {
+            button.textContent = "Opnieuw bekijken";
+        } else if (unlocked) {
+            button.textContent = "Start les";
+        } else {
+            button.textContent = "Vergrendeld";
+            button.disabled = true;
+        }
+
+        button.addEventListener("click", () => openLesson(index));
+
+        item.appendChild(information);
+        item.appendChild(button);
+        list.appendChild(item);
+    });
+}
+
+
+// ========================================
+// VOORTGANG OP DE HOME- EN VOORTGANGSPAGINA
+// ========================================
+
+function updateHomeProgress() {
+    const total = lessons.length;
+    const done = completedLessons.length;
+    const percent = total
+        ? Math.round((done / total) * 100)
+        : 0;
+
+    const home = document.getElementById("homeProgress");
+
+    if (home) {
+        home.innerHTML = `
+            <p><strong>${done} van de ${total} lessen afgerond</strong></p>
+            <div class="progress-track">
+                <div class="progress-fill" style="width:${percent}%"></div>
+            </div>
+            <p class="small">${percent}% voltooid</p>
+        `;
+    }
+
+    const bar = document.getElementById("progressBar");
+    const text = document.getElementById("progressText");
+    const detail = document.getElementById("progressDetail");
+
+    if (bar) bar.style.width = percent + "%";
+
+    if (text) {
+        text.textContent = percent + "% van de cursus voltooid.";
+    }
+
+    if (detail) {
+        detail.textContent =
+            done + " van de " + total + " lessen afgerond.";
+    }
+}
+
+function renderProgress() {
+    updateHomeProgress();
+
+    const detail = document.getElementById("progressDetail");
+
+    if (detail) {
+        detail.innerHTML = `
+            <p><strong>${completedLessons.length} van de
+            ${lessons.length} lessen afgerond.</strong></p>
+        `;
+
+        if (completedLessons.length > 0) {
+            completedLessons.forEach(index => {
+                const p = document.createElement("p");
+                p.textContent =
+                    "✅ Les " + (index + 1) + ": " +
+                    lessons[index].title;
+                detail.appendChild(p);
+            });
+        } else {
+            const p = document.createElement("p");
+            p.textContent =
+                "Je hebt nog geen lessen afgerond. Tijd om te beginnen!";
+            detail.appendChild(p);
+        }
+    }
+}
+
+
+// ========================================
+// EEN LES OPENEN
+// ========================================
+
+function openLesson(index) {
+    if (!lessons[index] || !isUnlocked(index)) {
+        return;
+    }
+
+    currentLesson = index;
+    currentQuestion = 0;
+    correctAnswers = 0;
+    quizFinished = false;
+
+    lessonQuestions = lessons[index].questions || [];
+
+    const lesson = lessons[index];
+
+    document.getElementById("lessonNumber").textContent =
+        "Les " + (index + 1) + " van " + lessons.length;
+
+    document.getElementById("lessonTitle").textContent =
+        lesson.title;
+
+    document.getElementById("lessonContent").innerHTML =
+        lesson.content || "";
+
+    document.getElementById("quizCard").classList.remove("hidden");
+    document.getElementById("quizResult").classList.add("hidden");
+    document.getElementById("writingCard").classList.add("hidden");
+    document.getElementById("lessonComplete").classList.add("hidden");
+
+    showPage("lessonPage");
+    showQuestion();
+}
+
+
+// ========================================
+// QUIZVRAGEN TONEN
+// ========================================
+
+function showQuestion() {
+    if (currentQuestion >= lessonQuestions.length) {
+        finishQuiz();
+        return;
+    }
+
+    const question = lessonQuestions[currentQuestion];
+
+    const questionArea = document.getElementById("question");
+    const answersArea = document.getElementById("answers");
+    const feedback = document.getElementById("feedback");
+    const nextButton = document.getElementById("nextQuestion");
+
+    questionArea.textContent = question[0];
+    answersArea.innerHTML = "";
+
+    feedback.textContent = "";
+    feedback.className = "feedback";
+
+    nextButton.disabled = true;
+    nextButton.classList.remove("hidden");
+    nextButton.textContent = "Volgende vraag";
+    nextButton.onclick = nextQuestion;
+
+    question[1].forEach((answer, index) => {
+        const button = document.createElement("button");
+
+        button.className = "answer";
+        button.textContent = answer;
+
+        button.addEventListener("click", () => {
+            checkAnswer(index, button);
+        });
+
+        answersArea.appendChild(button);
+    });
+
+    updateQuizProgress();
+}
+
+
+// ========================================
+// ANTWOORD CONTROLEREN
+// ========================================
+
+function checkAnswer(index, selectedButton) {
+    if (quizFinished) return;
+
+    const question = lessonQuestions[currentQuestion];
+    const correctIndex = question[2];
+
+    const feedback = document.getElementById("feedback");
+    const answersArea = document.getElementById("answers");
+    const nextButton = document.getElementById("nextQuestion");
+
+    const buttons = answersArea.querySelectorAll("button");
+
+    if (Array.from(buttons).some(button => button.disabled)) {
+        return;
+    }
+
+    buttons.forEach(button => {
+        button.disabled = true;
+    });
+
+    if (index === correctIndex) {
+        correctAnswers++;
+        selectedButton.classList.add("correct");
+
+        feedback.textContent =
+            "Goed gedaan! " + (question[3] || "");
+
+        feedback.className = "feedback good";
+    } else {
+        selectedButton.classList.add("wrong");
+        buttons[correctIndex].classList.add("correct");
+
+        feedback.textContent =
+            "Helaas, dat is niet goed. " +
+            (question[3] || "");
+
+        feedback.className = "feedback bad";
+    }
+
+    nextButton.disabled = false;
+
+    nextButton.textContent =
+        currentQuestion === lessonQuestions.length - 1
+            ? "Bekijk resultaat"
+            : "Volgende vraag";
+}
+
+
+// ========================================
+// VOLGENDE VRAAG EN QUIZVOORTGANG
+// ========================================
+
+function nextQuestion() {
+    if (currentQuestion < lessonQuestions.length - 1) {
+        currentQuestion++;
+        showQuestion();
+    } else {
+        finishQuiz();
+    }
+}
+
+function updateQuizProgress() {
+    const total = lessonQuestions.length;
+
+    const progress = total
+        ? Math.round((currentQuestion / total) * 100)
+        : 0;
+
+    const bar = document.getElementById("quizBar");
+    const text = document.getElementById("quizProgress");
+
+    if (bar) {
+        bar.style.width = progress + "%";
+    }
+
+    if (text) {
+        text.textContent =
+            "Vraag " + Math.min(currentQuestion + 1, total) +
+            " van " + total;
+    }
+}
+
+
+// ========================================
+// QUIZRESULTAAT
+// ========================================
+
+function finishQuiz() {
+    quizFinished = true;
+
+    const total = lessonQuestions.length;
+    const percent = total
+        ? Math.round((correctAnswers / total) * 100)
+        : 0;
+
+    const questionArea = document.getElementById("question");
+    const answersArea = document.getElementById("answers");
+    const feedback = document.getElementById("feedback");
+    const nextButton = document.getElementById("nextQuestion");
+
+    questionArea.textContent = "Je quizresultaat";
+    answersArea.innerHTML = "";
+
+    nextButton.classList.add("hidden");
+    nextButton.disabled = true;
+
+    feedback.className = "feedback good";
+
+    if (percent >= PASS_PERCENT) {
+        feedback.innerHTML = `
+            <h3>${correctAnswers} van de ${total} goed</h3>
+            <p>Je hebt ${percent}% gehaald. Goed gedaan!</p>
+            <p>Je mag door naar de vertaalopdrachten.</p>
+        `;
+
+        showWritingTasks();
+    } else {
+        feedback.className = "feedback bad";
+
+        feedback.innerHTML = `
+            <h3>${correctAnswers} van de ${total} goed</h3>
+            <p>Je hebt ${percent}% gehaald.</p>
+            <p>Je hebt minimaal ${PASS_PERCENT}% nodig
+            om verder te gaan.</p>
+            <button onclick="retryLesson()">Quiz opnieuw proberen</button>
+        `;
+    }
+}
+
+
+// ========================================
+// VERTAALOPDRACHTEN
+// ========================================
+
+function showWritingTasks() {
+    const lesson = lessons[currentLesson];
+    const writingCard = document.getElementById("writingCard");
+
+    const translations = lesson.translations || [];
+
+    writingCard.innerHTML = `
+        <h2>Vertaalopdrachten ✍️</h2>
+        <p>Vertaal de onderstaande zinnen. Er zijn vier opdrachten.</p>
+
+        ${translations.map((task, index) => `
+            <div class="word" style="margin-top:22px; padding:16px;">
+                <p class="small">Opdracht ${index + 1}</p>
+                <h3>${task.direction || "Vertaal de zin"}</h3>
+                <p><strong>${task.prompt}</strong></p>
+
+                <textarea
+                    id="writingAnswer${index}"
+                    rows="3"
+                    placeholder="Typ hier je vertaling..."
+                    style="margin-bottom:12px;"
+                ></textarea>
+
+                <button
+                    class="secondary"
+                    onclick="toggleExample(${index})"
+                >
+                    Voorbeeldantwoord bekijken
+                </button>
+
+                <div id="sample${index}" class="hidden">
+                    <p><strong>Voorbeeldantwoord:</strong></p>
+                    <p>${task.answer}</p>
+                </div>
+            </div>
+        `).join("")}
+
+        <div class="actions">
+            <button onclick="finishLesson()">Les afronden</button>
+        </div>
+    `;
+
+    writingCard.classList.remove("hidden");
+
+    writingCard.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function toggleExample(index) {
+    const example = document.getElementById("sample" + index);
+
+    if (example) {
+        example.classList.toggle("hidden");
+    }
+}
+
+
+// ========================================
+// LES AFRONDEN
+// ========================================
+
+function finishLesson() {
+    const lesson = lessons[currentLesson];
+    const translations = lesson.translations || [];
+
+    // Alle vier de vertaalopdrachten moeten ingevuld zijn
+    for (let i = 0; i < translations.length; i++) {
+        const answer = document.getElementById("writingAnswer" + i);
+
+        if (!answer || !answer.value.trim()) {
+            alert("Vul eerst alle vertaalopdrachten in.");
+
+            if (answer) {
+                answer.focus();
+            }
+
+            return;
+        }
+    }
+
+    if (!completedLessons.includes(currentLesson)) {
+        completedLessons.push(currentLesson);
+
+        completedLessons.sort((a, b) => a - b);
+
+        saveProgress();
+    }
+
+    document.getElementById("quizCard").classList.add("hidden");
+    document.getElementById("quizResult").classList.add("hidden");
+    document.getElementById("writingCard").classList.add("hidden");
+
+    const complete = document.getElementById("lessonComplete");
+    const completeText = document.getElementById("completeText");
+    const nextButton = document.getElementById("nextLessonButton");
+
+    complete.classList.remove("hidden");
+
+    if (currentLesson + 1 < lessons.length) {
+        completeText.textContent =
+            "Je hebt les " + (currentLesson + 1) +
+            " afgerond. Goed bezig! De volgende les is nu vrijgespeeld.";
+
+        nextButton.style.display = "";
+        nextButton.textContent = "Volgende les";
+    } else {
+        completeText.textContent =
+            "Gefeliciteerd! Je hebt alle 26 lessen afgerond! 🎉";
+
+        nextButton.style.display = "none";
+    }
+
+    updateHomeProgress();
+    renderLessons();
+
+    complete.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+
+// ========================================
+// OPNIEUW PROBEREN EN VOLGENDE LES
+// ========================================
+
+function retryLesson() {
+    openLesson(currentLesson);
+}
+
+function goToNextLesson() {
+    const next = currentLesson + 1;
+
+    if (next < lessons.length && isUnlocked(next)) {
+        openLesson(next);
+    } else {
+        backToCourse();
+    }
+}
+
+
+// ========================================
+// APP STARTEN
+// ========================================
+
+loadProgress();
+updateHomeProgress();
+renderLessons();
+showPage("home");
+
+  </script>
+</body>
+</html>
