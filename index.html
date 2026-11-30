@@ -1,0 +1,63 @@
+
+.answer {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 14px 0;
+  padding: 16px;
+  min-height: 54px;
+  background: #edf4ef;
+  color: var(--dark);
+  border: 2px solid transparent;
+  border-radius: 10px;
+  line-height: 1.5;
+}
+
+.answer:hover {
+  border-color: var(--green);
+}
+
+.answer:disabled {
+  opacity: 1;
+}
+
+.feedback {
+  padding: 16px;
+  border-radius: 10px;
+  margin-top: 18px;
+  margin-bottom: 18px;
+  line-height: 1.6;
+  display: none;
+}
+
+.feedback.good {
+  display: block;
+  background: #e5f6e9;
+  color: #176c37;
+}
+
+.feedback.bad {
+  display: block;
+  background: #fbe9e9;
+  color: #a52e2e;
+}
+
+/* Meer ruimte rondom de quiz */
+#quizCard {
+  padding: 24px;
+}
+
+#question {
+  margin-top: 24px;
+  margin-bottom: 22px;
+  line-height: 1.5;
+}
+
+#answers {
+  margin-top: 12px;
+  margin-bottom: 22px;
+}
+
+#quizCard .actions {
+  margin-top: 24px;
+}
